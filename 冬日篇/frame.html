@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>第五首之后，还来吗？　冬日篇</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17263d;color:#283a54;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;overflow:hidden;user-select:none}button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0;transition:.22s}button:disabled{cursor:default;opacity:.43}button:focus-visible{outline:2px solid #ed8444;outline-offset:3px}button:enabled:hover{color:#dc6637}#stage{position:absolute;inset:0;margin:auto;width:min(100vw,177.78dvh);height:min(100dvh,56.25vw);overflow:hidden;background:#e8edf4;container-type:size;isolation:isolate}section,.layer,#shade,#scene,#overlay{position:absolute;inset:0}#view{width:100%;height:100%;object-fit:cover;pointer-events:none}#view.dark{filter:brightness(.56) saturate(.67) hue-rotate(-14deg)}#sprite{position:absolute;height:117%;top:2%;left:50%;transform:translateX(-50%);filter:drop-shadow(.4cqw .6cqw 1.3cqw #28294536);pointer-events:none}#shade{background:linear-gradient(0deg,#07102e88,transparent 40%),linear-gradient(150deg,#17182a43,transparent 31%);pointer-events:none}[hidden]{display:none!important}
+#home{background:linear-gradient(90deg,#ffffffe0,#fffdf88c 28%,transparent 59%)}#logo{position:absolute;left:7.5%;top:13%;transform:rotate(-5deg);font-family:KaiTi,STKaiti,serif;color:#234669;font-size:7.2cqw;font-weight:700;line-height:1.02;letter-spacing:-.65cqw;text-shadow:0 .15cqw #fff,0 0 1cqw white}
+#logo em{color:#e97a37;font-style:normal;font-size:1.22em}#logo b{font-weight:inherit;display:block;margin-left:8cqw;margin-top:-.7cqw}#logo small{font:600 .85cqw Georgia,serif;letter-spacing:.32cqw;display:block;margin-left:1cqw;margin-bottom:.3cqw;color:#416582}#logo svg{position:absolute;width:100%;left:0;bottom:-2.35cqw;overflow:visible}#logo i{position:absolute;font:normal 4cqw Georgia;left:2cqw;color:#e9873f;bottom:.7cqw}
+#home nav{position:absolute;left:10%;top:55%;display:grid;gap:.35cqw;width:23.5cqw}#home nav button{height:3.75cqw;text-align:left;display:flex;align-items:center;gap:1.35cqw;padding-left:1.35cqw;background:linear-gradient(100deg,#ffffffed,#fffc 70%,transparent);border-radius:4cqw 0 0 4cqw;font-size:1.36cqw;letter-spacing:.24cqw;color:#264563;font-weight:bold}
+#home nav span{font:italic 1.1cqw Georgia;color:#d78548;letter-spacing:.02cqw}#home nav small{font: .76cqw Georgia;letter-spacing:.13cqw;margin-left:.45cqw;color:#697d92}#home nav button:first-child,#home nav button:enabled:hover{background:linear-gradient(100deg,#e98044 8%,#f69e5c 66%,transparent);color:white;text-shadow:0 1px 3px #bb5723}#home nav button:enabled:hover{transform:translateX(.65cqw)}#home nav button:first-child *,#home nav button:enabled:hover *{color:white}
+#signature{position:absolute;right:3%;bottom:4%;color:white;font-size:1cqw;letter-spacing:.23cqw;text-shadow:0 1px 7px #26364f}#tools{position:absolute;right:2%;top:3%;display:flex;gap:.7cqw}#tools button,.pill{font-size:1.07cqw;color:white;letter-spacing:.09cqw;background:#192e49a6;padding:.58cqw 1.24cqw;border:1px solid #fff6;border-radius:3cqw;backdrop-filter:blur(10px)}#tools button:hover{color:white;background:#df7b48}
+#scene{cursor:pointer}#chapter{position:absolute;left:2.4%;top:4%;color:white;text-shadow:0 1px 6px #142539,0 0 14px #16274777;line-height:1.6;font-size:1.32cqw;letter-spacing:.13cqw;padding:0 1.1cqw;border-left:.26cqw solid #ffe3c6}#chapter small{display:block;font:600 .85cqw Georgia,"Microsoft YaHei";letter-spacing:.17cqw;margin-bottom:.4cqw}
+#box{position:absolute;left:8%;right:8%;bottom:4%;height:23.8%;background:linear-gradient(105deg,#fffdf8f7,#fffefaeb 55%,#eff9fff0);border:1px solid white;box-shadow:0 .4cqw 2cqw #1925403d,inset 0 0 0 .32cqw #ffffff7a;backdrop-filter:blur(16px);border-radius:1.5cqw .32cqw 1.5cqw .32cqw;padding:2.3cqw 3.6cqw 0}
+#name{position:absolute;left:2.8cqw;top:-1.82cqw;min-width:10cqw;text-align:center;padding:.7cqw 2.3cqw;background:linear-gradient(115deg,#345b7e,#4e7892);color:white;border:1px solid #fff9;border-radius:2cqw .4cqw;font-size:1.42cqw;letter-spacing:.18cqw;box-shadow:0 .2cqw .7cqw #41567340}#name.z{background:linear-gradient(105deg,#ca633b,#f19854)}#line{font-size:1.62cqw;line-height:1.78;letter-spacing:.07cqw;white-space:pre-line}#next{position:absolute;right:2.4cqw;top:48%;font-size:1.4cqw;color:#e4894c;animation:blink 1.4s infinite}#quick{position:absolute;bottom:.86cqw;right:3cqw;display:flex;align-items:center;gap:1.57cqw;font-size:1.06cqw;color:#536b82}#quick .on{color:#e06e35}#track{position:absolute;bottom:1.1cqw;left:3.7cqw;display:flex;gap:.48cqw;align-items:center}#track i{height:.42cqw;width:.42cqw;background:#becddb;transform:rotate(45deg)}#track i.lit{background:#ee8c4e}#track span{font-size:.88cqw;color:#687e90;margin-left:.65cqw;letter-spacing:.1cqw}
+#ask{position:absolute;top:37%;left:50%;width:53%;transform:translate(-50%,-50%);display:grid;gap:.9cqw;justify-items:center}#ask button,#finish button{width:100%;font-size:1.48cqw;background:linear-gradient(90deg,#f9fcffeb,white,#f9fcffeb);padding:1cqw 1.45cqw;border:1px solid white;border-radius:3cqw;box-shadow:0 .3cqw 1.5cqw #1c29436b}#ask button:enabled:hover,#finish button:hover{transform:translateY(-.16cqw);background:#e8864c;color:white}#ask button:before{content:"✧";margin-right:.8cqw}#ask label{background:#233950db;color:white;font-size:1.1cqw;letter-spacing:.11cqw;border-radius:3cqw;padding:.6cqw 1.6cqw}
+#finish,#overlay{background:#152943a6;backdrop-filter:blur(12px);display:grid;place-items:center}#finish{color:white;text-align:center}#finish article{width:64%}#finish small{font:italic 1.5cqw Georgia;letter-spacing:.36cqw;color:#ffd9af}h1{font:700 4.7cqw KaiTi,serif;letter-spacing:.3cqw;margin:2cqw 0}#epilogue{font-size:1.6cqw;margin-bottom:4cqw}#finish nav{display:flex;justify-content:center;gap:1.2cqw}#finish button{width:auto;color:#2f4864;font-size:1.22cqw;padding:.75cqw 1.6cqw}
+#overlay{z-index:10}#paper{width:72%;max-height:87%;border-radius:1.35cqw;background:linear-gradient(122deg,#fffcf8,#f1f8ff);padding:2.6cqw 3.6cqw;box-shadow:0 1cqw 3cqw #16233352;overflow:auto;font-size:1.3cqw;line-height:1.7}#paper header{display:flex;justify-content:space-between;border-bottom:1px solid #b7c7d3;align-items:center;margin-bottom:1.5cqw;padding-bottom:.7cqw}h2{font:700 2.6cqw KaiTi,serif;margin:0}#paper header button{font-size:2cqw}#content button,#content input{border:1px solid #d3dae2;border-radius:.8cqw;padding:.68cqw 1.2cqw;background:#fff}#content p{margin:.75cqw 0}#content p b{display:inline-block;min-width:8em;color:#b8653e}#content button:enabled:hover{border-color:#e98b56}#content small{color:#688098;font-size:1.09cqw;display:block}#content .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;margin:1.2cqw 0}#content .grid button{text-align:left;overflow:hidden}#content img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.45cqw;margin:.4cqw 0}#content .bar{display:flex;flex-wrap:wrap;gap:.55cqw}#toast{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:#193044ed;color:white;font-size:1.23cqw;padding:.74cqw 2cqw;border-radius:3cqw;z-index:20;pointer-events:none}
+@keyframes blink{50%{opacity:.42;transform:translateY(.18cqw)}}@keyframes appear{from{opacity:.15}to{opacity:1}}.appear{animation:appear .36s ease-out}
+@media (max-aspect-ratio:1/1){#stage{height:100dvh;width:100vw}#view{object-position:60% center}#home{background:linear-gradient(0deg,#eff7ffef,transparent 72%)}#logo{top:38%;font-size:12cqw;left:6%}#logo small{font-size:1.8cqw}#logo i{font-size:6cqw}#home nav{top:62%;left:8%;width:60%;gap:1cqh}#home nav button{font-size:3.7cqw;height:6cqh;padding-left:4cqw;gap:3cqw}#home nav span,#home nav small{font-size:2.4cqw}#signature{font-size:2.6cqw;color:#324661;text-shadow:none}#sprite{height:auto;width:115%;max-height:88%;object-fit:contain;top:auto;bottom:9%}#chapter{font-size:3.3cqw;top:3%}#chapter small,#track span{font-size:2.4cqw}#tools button{font-size:3cqw;padding:1cqw 2.3cqw}#box{left:3%;right:3%;bottom:3%;height:28%;padding:5cqw 4cqw 0;border-radius:4cqw 1cqw}#name{font-size:4cqw;top:-4cqw;padding:1cqw 4cqw}#line{font-size:min(4.1cqw,2.45cqh);line-height:1.55}#quick{font-size:3.1cqw;gap:3.2cqw;bottom:2cqw}#next{font-size:4cqw;right:1cqw;top:75%}#track{display:none}#ask{width:90%}#ask label,#finish small{font-size:3cqw}#ask button,#finish button{font-size:3.6cqw;padding:2.5cqw}#ask{gap:2.5cqw}#finish article,#paper{width:94%}#finish nav{flex-wrap:wrap}#epilogue,#paper{font-size:3.5cqw}h1{font-size:8cqw}h2,#paper header button{font-size:6cqw}#content small,#toast{font-size:3cqw}#content .grid{grid-template-columns:1fr 1fr}#content p b{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#ask{top:auto;bottom:33%;transform:translateX(-50%);gap:.67cqw}
+#ask button{font-size:1.38cqw;padding:.81cqw 1.25cqw}
+#ask label{padding:.4cqw 1.25cqw;font-size:1cqw}
+#toast{bottom:auto;top:12%}
+#credit{position:absolute;inset:0;background:#122039e8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.35cqw;color:#fff9ee;font:1.45cqw KaiTi,serif;letter-spacing:.25cqw;animation:appear .8s}
+#credit strong{font-size:3.4cqw;margin-bottom:1.4cqw}#credit small{font:italic 1.1cqw Georgia;letter-spacing:.3cqw;color:#ffcb98}
+#home.won #signature{background:#23395896;border-radius:2cqw;padding:.55cqw 1.6cqw}
+@media(max-aspect-ratio:1/1){
+#view{object-position:50% center}#view[data-key="snow"]{object-position:84% center}#view[data-key="song"]{object-position:46% center}
+#logo{top:42%;font-size:min(12cqw,6.8cqh)}#logo small{font-size:2.1cqw}
+#home{background:linear-gradient(0deg,#eef6ff 0%,#f6f8ffb8 49%,transparent 67%)}
+#ask{bottom:36%;gap:1.4cqw}#ask button{font-size:min(3.6cqw,2.5cqh);padding:1.8cqw 2.6cqw}#ask label{padding:1.2cqw 3cqw;font-size:3cqw}
+#credit{gap:3cqw;font-size:3.6cqw}#credit strong{font-size:7cqw}#credit small{font-size:3cqw}
+#chapter{max-width:67%;background:#21364e69}#chapter small{font-size:2.2cqw}
+#sprite{height:87%;width:auto;top:7%;bottom:auto}
+}
+@media(min-aspect-ratio:1/1) and (max-width:1050px){#quick{font-size:1.28cqw}#tools button{font-size:1.22cqw}}
+</style>
+<main id="stage">
+<img id="view" class="layer" alt=""><img id="sprite" hidden alt="周粥"><div id="shade"></div>
+<section id="home">
+<div id="logo"><small>AFTER THE FIFTH SONG</small>第<em>五</em>首之后，<b>还来吗？</b><i>♫</i>
+<svg viewBox="0 0 460 44" fill="none"><path d="M5 32Q200 -4 426 25Q370 23 349 30" stroke="#e78742" stroke-width="3" stroke-linecap="round"/><path d="M36 36Q143 12 299 16" stroke="#e78742"/><path d="M441 3Q441 22 455 23Q441 23 441 42Q441 23 427 23Q441 22 441 3" fill="#e78742"/></svg></div>
+<nav><button id="start"><span>01</span>开始故事<small>START</small></button><button id="resume"><span>02</span>继续阅读<small>LOAD</small></button><button id="album"><span>03</span>冬日相册<small>ALBUM</small></button><button id="prefs"><span>04</span>游戏设置<small>CONFIG</small></button></nav>
+<div id="signature">冬日篇　✧　五个星期四的恋爱练习</div>
+</section>
+<section id="scene" hidden>
+<div id="credit" hidden><small>THE END　✧　05</small><strong>两只小鼠的星期四</strong><span>编程 · 片尾曲　　周粥</span><span id="by"></span><span>测试协力　　粥门全员</span><small>Thank you for playing.</small></div>
+<div id="chapter"><small id="num"></small><span id="place"></span></div>
+<div id="box"><b id="name"></b><div id="line"></div><span id="next">⌄</span><div id="track"></div>
+<nav id="quick"><button id="back">回退</button><button id="log">回顾</button><button id="auto">自动</button><button id="save">存档</button><button id="read">读档</button><button id="book">相册</button><button id="hide">隐藏</button><button id="title">标题</button></nav></div>
+<div id="ask" hidden></div></section>
+<div id="tools"><button id="bgm">♫ 配乐</button><button id="full">⛶ 全屏</button></div>
+<section id="finish" hidden><article><small id="code"></small><h1 id="ending"></h1><p id="epilogue"></p><nav id="endnav"></nav></article></section>
+<section id="overlay" hidden><div id="paper"><header><h2 id="heading"></h2><button id="x" aria-label="关闭">×</button></header><div id="content"></div></div></section>
+<div id="toast" hidden></div></main>
+<script>
+const art=__ASSETS__;
+const theme=__MUSIC__;
+__STORY__
+__GAME__
+</script></html>

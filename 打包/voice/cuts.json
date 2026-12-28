@@ -1,0 +1,908 @@
+{
+  "start_1": {
+    "take": "zhou1",
+    "start": 0.61,
+    "duration": 1.79,
+    "gain": 7
+  },
+  "start_3": {
+    "take": "zhou1",
+    "start": 3.19,
+    "duration": 3.18,
+    "gain": 7
+  },
+  "start_8": {
+    "take": "zhou1",
+    "start": 7.2,
+    "duration": 1.45,
+    "gain": 7
+  },
+  "start_9": {
+    "take": "zhou1",
+    "start": 9.48,
+    "duration": 6.64,
+    "gain": 7
+  },
+  "start_11": {
+    "take": "zhou1",
+    "start": 16.46,
+    "duration": 4.44,
+    "gain": 7
+  },
+  "start_13": {
+    "take": "zhou1",
+    "start": 21.72,
+    "duration": 7.0,
+    "gain": 5.59
+  },
+  "start_14": {
+    "take": "zhou1",
+    "start": 29.45,
+    "duration": 1.3,
+    "gain": 7
+  },
+  "start_17": {
+    "take": "zhou1",
+    "start": 31.57,
+    "duration": 2.0,
+    "gain": 7
+  },
+  "start_19": {
+    "take": "zhou1",
+    "start": 34.35,
+    "duration": 2.79,
+    "gain": 7
+  },
+  "start_21": {
+    "take": "zhoufix",
+    "start": 0.47,
+    "duration": 3.2,
+    "gain": 7
+  },
+  "start_23": {
+    "take": "zhou1",
+    "start": 41.76,
+    "duration": 3.24,
+    "gain": 7
+  },
+  "keep_0": {
+    "take": "zhou1",
+    "start": 45.85,
+    "duration": 2.07,
+    "gain": 7
+  },
+  "keep_3": {
+    "take": "zhou1",
+    "start": 48.83,
+    "duration": 2.04,
+    "gain": 7
+  },
+  "redo_1": {
+    "take": "zhou1",
+    "start": 51.94,
+    "duration": 1.01,
+    "gain": 7
+  },
+  "redo_3": {
+    "take": "zhou1",
+    "start": 53.87,
+    "duration": 3.18,
+    "gain": 6.57
+  },
+  "fork_2": {
+    "take": "zhou1",
+    "start": 57.95,
+    "duration": 1.1,
+    "gain": 7
+  },
+  "fork_4": {
+    "take": "zhou1",
+    "start": 59.96,
+    "duration": 2.91,
+    "gain": 6.86
+  },
+  "fork_5": {
+    "take": "zhou1",
+    "start": 63.73,
+    "duration": 1.25,
+    "gain": 7
+  },
+  "fork_7": {
+    "take": "zhou1",
+    "start": 65.91,
+    "duration": 8.35,
+    "gain": 7
+  },
+  "fork_10": {
+    "take": "zhoufix",
+    "start": 4.39,
+    "duration": 4.71,
+    "gain": 7
+  },
+  "coach_3": {
+    "take": "zhou1",
+    "start": 80.61,
+    "duration": 0.97,
+    "gain": 7
+  },
+  "coach_5": {
+    "take": "zhou1",
+    "start": 82.78,
+    "duration": 1.16,
+    "gain": 7
+  },
+  "coach_7": {
+    "take": "zhou1",
+    "start": 84.79,
+    "duration": 4.21,
+    "gain": 7
+  },
+  "start_2": {
+    "take": "jian1",
+    "start": 0.61,
+    "duration": 3.32,
+    "gain": 5.1
+  },
+  "start_7": {
+    "take": "jian1",
+    "start": 4.76,
+    "duration": 3.15,
+    "gain": 5.66
+  },
+  "start_10": {
+    "take": "jian1",
+    "start": 8.88,
+    "duration": 1.17,
+    "gain": 4.23
+  },
+  "start_12": {
+    "take": "jian1",
+    "start": 11.03,
+    "duration": 1.7,
+    "gain": 3.58
+  },
+  "start_15": {
+    "take": "jian1",
+    "start": 13.71,
+    "duration": 1.87,
+    "gain": 6.21
+  },
+  "start_20": {
+    "take": "jian1",
+    "start": 16.53,
+    "duration": 2.99,
+    "gain": 5.18
+  },
+  "keep_2": {
+    "take": "jian1",
+    "start": 20.5,
+    "duration": 2.85,
+    "gain": 4.47
+  },
+  "redo_2": {
+    "take": "jian1",
+    "start": 24.35,
+    "duration": 1.45,
+    "gain": 2.94
+  },
+  "fork_3": {
+    "take": "jian1",
+    "start": 26.9,
+    "duration": 1.67,
+    "gain": 4.63
+  },
+  "fork_8": {
+    "take": "jian1",
+    "start": 29.57,
+    "duration": 2.5,
+    "gain": 5.83
+  },
+  "coach_1": {
+    "take": "jian1",
+    "start": 32.99,
+    "duration": 2.06,
+    "gain": 3.52
+  },
+  "coach_4": {
+    "take": "jian1",
+    "start": 36.08,
+    "duration": 2.73,
+    "gain": 4.42
+  },
+  "banquet_4": {
+    "take": "jian1",
+    "start": 39.92,
+    "duration": 1.33,
+    "gain": 7
+  },
+  "banquetEnd_1": {
+    "take": "jian1",
+    "start": 42.23,
+    "duration": 4.48,
+    "gain": 4.48
+  },
+  "banquetEnd_3": {
+    "take": "jian1",
+    "start": 47.76,
+    "duration": 2.26,
+    "gain": 6.19
+  },
+  "proof_3": {
+    "take": "jianfix",
+    "start": 0.69,
+    "duration": 5.85,
+    "gain": 7
+  },
+  "proofEnd_1": {
+    "take": "jian1",
+    "start": 57.62,
+    "duration": 3.44,
+    "gain": 7
+  },
+  "proofEnd_7": {
+    "take": "jian1",
+    "start": 62.02,
+    "duration": 5.48,
+    "gain": 5.32
+  },
+  "business_2": {
+    "take": "jian1",
+    "start": 68.51,
+    "duration": 2.71,
+    "gain": 7
+  },
+  "business_5": {
+    "take": "jian1",
+    "start": 72.1,
+    "duration": 4.47,
+    "gain": 6.05
+  },
+  "businessEnd_1": {
+    "take": "jian1",
+    "start": 77.5,
+    "duration": 2.82,
+    "gain": 4.53
+  },
+  "banquet_5": {
+    "take": "zhoufix",
+    "start": 9.69,
+    "duration": 4.78,
+    "gain": 7
+  },
+  "banquetEnd_2": {
+    "take": "zhou2",
+    "start": 6.0,
+    "duration": 5.55,
+    "gain": 6.57
+  },
+  "banquetEnd_4": {
+    "take": "zhou2",
+    "start": 12.39,
+    "duration": 3.14,
+    "gain": 7
+  },
+  "banquetEnd_6": {
+    "take": "zhou2",
+    "start": 16.41,
+    "duration": 2.21,
+    "gain": 7
+  },
+  "proof_1": {
+    "take": "zhou2",
+    "start": 19.45,
+    "duration": 4.99,
+    "gain": 7
+  },
+  "proof_4": {
+    "take": "zhou2",
+    "start": 25.46,
+    "duration": 1.0,
+    "gain": 7
+  },
+  "proof_5": {
+    "take": "zhou2",
+    "start": 27.29,
+    "duration": 4.59,
+    "gain": 7
+  },
+  "proofEnd_2": {
+    "take": "zhou2",
+    "start": 32.76,
+    "duration": 3.74,
+    "gain": 7
+  },
+  "proofEnd_4": {
+    "take": "zhou2",
+    "start": 37.37,
+    "duration": 7.86,
+    "gain": 6.51
+  },
+  "proofEnd_5": {
+    "take": "zhou2",
+    "start": 46.07,
+    "duration": 5.42,
+    "gain": 7
+  },
+  "film_2": {
+    "take": "zhou2",
+    "start": 52.37,
+    "duration": 2.79,
+    "gain": 7
+  },
+  "film_4": {
+    "take": "zhou2",
+    "start": 56.28,
+    "duration": 1.12,
+    "gain": 4.63
+  },
+  "film_6": {
+    "take": "zhou2",
+    "start": 58.37,
+    "duration": 7.68,
+    "gain": 7
+  },
+  "business_3": {
+    "take": "zhou2",
+    "start": 67.01,
+    "duration": 1.05,
+    "gain": 7
+  },
+  "business_7": {
+    "take": "zhou2",
+    "start": 69.02,
+    "duration": 2.18,
+    "gain": 7
+  },
+  "businessEnd_2": {
+    "take": "zhou2",
+    "start": 72.07,
+    "duration": 3.15,
+    "gain": 7
+  },
+  "businessEnd_3": {
+    "take": "zhou2",
+    "start": 76.09,
+    "duration": 3.99,
+    "gain": 4.93
+  },
+  "businessEnd_5": {
+    "take": "zhou2",
+    "start": 81.1,
+    "duration": 2.0,
+    "gain": 7
+  },
+  "businessEnd_8": {
+    "take": "zhou2",
+    "start": 83.97,
+    "duration": 4.46,
+    "gain": 7
+  },
+  "private_1": {
+    "take": "zhou3",
+    "start": 0.59,
+    "duration": 5.44,
+    "gain": 7
+  },
+  "privateEnd_0": {
+    "take": "zhou3",
+    "start": 6.92,
+    "duration": 1.69,
+    "gain": 7
+  },
+  "privateEnd_2": {
+    "take": "zhou3",
+    "start": 9.4,
+    "duration": 2.37,
+    "gain": 7
+  },
+  "privateEnd_5": {
+    "take": "zhou3",
+    "start": 12.68,
+    "duration": 10.54,
+    "gain": 7
+  },
+  "snow_2": {
+    "take": "zhou3",
+    "start": 24.09,
+    "duration": 3.15,
+    "gain": 7
+  },
+  "snow_5": {
+    "take": "zhou3",
+    "start": 28.07,
+    "duration": 3.62,
+    "gain": 7
+  },
+  "honest_0": {
+    "take": "zhou3",
+    "start": 32.47,
+    "duration": 1.25,
+    "gain": 7
+  },
+  "honest_2": {
+    "take": "zhou3",
+    "start": 34.66,
+    "duration": 3.12,
+    "gain": 7
+  },
+  "honestEnd_0": {
+    "take": "zhoufix",
+    "start": 15.2,
+    "duration": 8.38,
+    "gain": 7
+  },
+  "honestEnd_1": {
+    "take": "zhou3",
+    "start": 47.79,
+    "duration": 7.09,
+    "gain": 7
+  },
+  "honestEnd_3": {
+    "take": "zhou3",
+    "start": 55.68,
+    "duration": 6.54,
+    "gain": 7
+  },
+  "honestEnd_4": {
+    "take": "zhou3",
+    "start": 63.0,
+    "duration": 5.38,
+    "gain": 7
+  },
+  "honestEnd_6": {
+    "take": "zhou3",
+    "start": 69.25,
+    "duration": 5.07,
+    "gain": 7
+  },
+  "dating_0": {
+    "take": "zhou3",
+    "start": 75.15,
+    "duration": 3.46,
+    "gain": 7
+  },
+  "dating_2": {
+    "take": "zhou3",
+    "start": 79.55,
+    "duration": 5.66,
+    "gain": 7
+  },
+  "dating_5": {
+    "take": "zhou3",
+    "start": 86.12,
+    "duration": 1.9,
+    "gain": 7
+  },
+  "dating_6": {
+    "take": "zhou3",
+    "start": 88.89,
+    "duration": 1.16,
+    "gain": 7
+  },
+  "dating_7": {
+    "take": "zhou3",
+    "start": 90.99,
+    "duration": 1.26,
+    "gain": 4.36
+  },
+  "privateEnd_1": {
+    "take": "jianfix",
+    "start": 7.36,
+    "duration": 3.09,
+    "gain": 7
+  },
+  "snow_3": {
+    "take": "jianfix",
+    "start": 11.21,
+    "duration": 2.77,
+    "gain": 7
+  },
+  "honestEnd_2": {
+    "take": "jianfix",
+    "start": 14.76,
+    "duration": 3.6,
+    "gain": 7
+  },
+  "dating_3": {
+    "take": "jianfix",
+    "start": 19.04,
+    "duration": 3.12,
+    "gain": 7
+  },
+  "winter_5": {
+    "take": "jianfix",
+    "start": 22.88,
+    "duration": 4.3,
+    "gain": 7
+  },
+  "spring_3": {
+    "take": "jianfix",
+    "start": 28.09,
+    "duration": 1.86,
+    "gain": 7
+  },
+  "secret_9": {
+    "take": "jianfix",
+    "start": 30.72,
+    "duration": 5.07,
+    "gain": 6.0
+  },
+  "secretPick_1": {
+    "take": "jianfix",
+    "start": 36.64,
+    "duration": 2.1,
+    "gain": 7
+  },
+  "secretEnd_1": {
+    "take": "jianfix",
+    "start": 39.55,
+    "duration": 2.46,
+    "gain": 6.58
+  },
+  "secretNo_0": {
+    "take": "jianfix",
+    "start": 42.97,
+    "duration": 5.96,
+    "gain": 6.96
+  },
+  "secretNo_3": {
+    "take": "jianfix",
+    "start": 49.68,
+    "duration": 2.92,
+    "gain": 7
+  },
+  "winter_4": {
+    "take": "zhou4",
+    "start": 0.56,
+    "duration": 5.59,
+    "gain": 5.86
+  },
+  "winter_6": {
+    "take": "zhou4",
+    "start": 7.09,
+    "duration": 1.26,
+    "gain": 7
+  },
+  "spring_2": {
+    "take": "zhou4",
+    "start": 9.16,
+    "duration": 6.92,
+    "gain": 7
+  },
+  "spring_4": {
+    "take": "zhou4",
+    "start": 16.99,
+    "duration": 5.53,
+    "gain": 7
+  },
+  "spring_6": {
+    "take": "zhou4",
+    "start": 23.52,
+    "duration": 5.22,
+    "gain": 7
+  },
+  "springEnd_3": {
+    "take": "zhou4",
+    "start": 29.65,
+    "duration": 2.09,
+    "gain": 7
+  },
+  "once_0": {
+    "take": "zhou4",
+    "start": 32.69,
+    "duration": 2.39,
+    "gain": 7
+  },
+  "once_2": {
+    "take": "zhou4",
+    "start": 35.99,
+    "duration": 2.45,
+    "gain": 7
+  },
+  "forever_1": {
+    "take": "zhou4",
+    "start": 39.33,
+    "duration": 3.81,
+    "gain": 7
+  },
+  "secret_2": {
+    "take": "zhou4",
+    "start": 44.06,
+    "duration": 3.18,
+    "gain": 7
+  },
+  "secret_4": {
+    "take": "zhou4",
+    "start": 48.18,
+    "duration": 4.9,
+    "gain": 7
+  },
+  "secret_10": {
+    "take": "zhou4",
+    "start": 54.15,
+    "duration": 1.42,
+    "gain": 7
+  },
+  "secretEnd_2": {
+    "take": "zhou4",
+    "start": 56.57,
+    "duration": 1.1,
+    "gain": 7
+  },
+  "secretNo_2": {
+    "take": "zhou4",
+    "start": 58.6,
+    "duration": 6.33,
+    "gain": 7
+  },
+  "secretNo_5": {
+    "take": "zhou4",
+    "start": 65.79,
+    "duration": 3.73,
+    "gain": 7
+  },
+  "sentReply_0": {
+    "take": "jianfix",
+    "start": 53.33,
+    "duration": 1.87,
+    "gain": 7
+  },
+  "answer_0": {
+    "take": "jianfix",
+    "start": 56.05,
+    "duration": 3.12,
+    "gain": 5.85
+  },
+  "answer_4": {
+    "take": "jianfix",
+    "start": 60.07,
+    "duration": 2.97,
+    "gain": 6.94
+  },
+  "answer_7": {
+    "take": "jianfix",
+    "start": 63.93,
+    "duration": 1.65,
+    "gain": 5.6
+  },
+  "answer_10": {
+    "take": "jianfix",
+    "start": 66.48,
+    "duration": 2.54,
+    "gain": 4.52
+  },
+  "answer_12": {
+    "take": "jianfix",
+    "start": 69.95,
+    "duration": 1.71,
+    "gain": 5.53
+  },
+  "tomorrow_3": {
+    "take": "jianfix",
+    "start": 72.64,
+    "duration": 2.3,
+    "gain": 6.1
+  },
+  "noise_4": {
+    "take": "jianfix",
+    "start": 75.88,
+    "duration": 1.75,
+    "gain": 3.6
+  },
+  "noise_6": {
+    "take": "jianfix",
+    "start": 78.54,
+    "duration": 1.96,
+    "gain": 6.29
+  },
+  "fifth_1": {
+    "take": "jianfix",
+    "start": 81.59,
+    "duration": 1.39,
+    "gain": 3.36
+  },
+  "chair_1": {
+    "take": "jianfix",
+    "start": 84.02,
+    "duration": 1.96,
+    "gain": 3.52
+  },
+  "chair_5": {
+    "take": "jianfix",
+    "start": 86.86,
+    "duration": 2.43,
+    "gain": 4.98
+  },
+  "friend_1": {
+    "take": "jianfix",
+    "start": 90.31,
+    "duration": 1.57,
+    "gain": 1.74
+  },
+  "win_0": {
+    "take": "jianfix",
+    "start": 92.87,
+    "duration": 2.64,
+    "gain": 3.96
+  },
+  "win_11": {
+    "take": "jianfix",
+    "start": 96.66,
+    "duration": 1.73,
+    "gain": 4.26
+  },
+  "sentReply_2": {
+    "take": "zhou5",
+    "start": 0.65,
+    "duration": 1.06,
+    "gain": 7
+  },
+  "answer_2": {
+    "take": "zhou5",
+    "start": 2.76,
+    "duration": 1.08,
+    "gain": 7
+  },
+  "answer_3": {
+    "take": "zhou5",
+    "start": 4.75,
+    "duration": 2.45,
+    "gain": 7
+  },
+  "answer_5": {
+    "take": "zhou5",
+    "start": 8.01,
+    "duration": 4.66,
+    "gain": 7
+  },
+  "answer_6": {
+    "take": "zhou5",
+    "start": 13.44,
+    "duration": 3.85,
+    "gain": 7
+  },
+  "answer_8": {
+    "take": "zhou5",
+    "start": 18.18,
+    "duration": 4.02,
+    "gain": 7
+  },
+  "answer_11": {
+    "take": "zhou5",
+    "start": 23.05,
+    "duration": 3.52,
+    "gain": 7
+  },
+  "tomorrow_0": {
+    "take": "zhou5",
+    "start": 27.38,
+    "duration": 1.5,
+    "gain": 7
+  },
+  "tomorrow_2": {
+    "take": "zhou5",
+    "start": 29.67,
+    "duration": 2.41,
+    "gain": 7
+  },
+  "tomorrow_4": {
+    "take": "zhou5",
+    "start": 32.96,
+    "duration": 1.23,
+    "gain": 7
+  },
+  "tomorrow_6": {
+    "take": "zhou5",
+    "start": 35.09,
+    "duration": 3.4,
+    "gain": 7
+  },
+  "noise_3": {
+    "take": "zhou5",
+    "start": 39.3,
+    "duration": 1.21,
+    "gain": 7
+  },
+  "noise_5": {
+    "take": "zhou5",
+    "start": 41.41,
+    "duration": 2.34,
+    "gain": 7
+  },
+  "noise_7": {
+    "take": "zhou5",
+    "start": 44.61,
+    "duration": 1.16,
+    "gain": 7
+  },
+  "noise_9": {
+    "take": "zhou5",
+    "start": 46.69,
+    "duration": 1.96,
+    "gain": 7
+  },
+  "fifth_2": {
+    "take": "zhoufix",
+    "start": 24.24,
+    "duration": 3.56,
+    "gain": 7
+  },
+  "fifth_5": {
+    "take": "zhou5",
+    "start": 53.63,
+    "duration": 1.25,
+    "gain": 7
+  },
+  "chair_2": {
+    "take": "zhou6",
+    "start": 0.56,
+    "duration": 1.72,
+    "gain": 7
+  },
+  "chair_4": {
+    "take": "zhou6",
+    "start": 3.09,
+    "duration": 4.92,
+    "gain": 7
+  },
+  "chair_6": {
+    "take": "zhou6",
+    "start": 8.77,
+    "duration": 3.04,
+    "gain": 7
+  },
+  "chair_8": {
+    "take": "zhoufix",
+    "start": 28.52,
+    "duration": 4.58,
+    "gain": 7
+  },
+  "friend_2": {
+    "take": "zhou6",
+    "start": 17.48,
+    "duration": 3.84,
+    "gain": 7
+  },
+  "friend_4": {
+    "take": "zhou6",
+    "start": 22.21,
+    "duration": 2.93,
+    "gain": 7
+  },
+  "friend_6": {
+    "take": "zhoufix",
+    "start": 33.56,
+    "duration": 3.99,
+    "gain": 7
+  },
+  "win_1": {
+    "take": "zhou6",
+    "start": 30.77,
+    "duration": 1.76,
+    "gain": 7
+  },
+  "win_4": {
+    "take": "zhou6",
+    "start": 33.52,
+    "duration": 1.99,
+    "gain": 7
+  },
+  "win_8": {
+    "take": "zhou6",
+    "start": 36.46,
+    "duration": 1.23,
+    "gain": 7
+  },
+  "win_10": {
+    "take": "zhou6",
+    "start": 38.59,
+    "duration": 2.21,
+    "gain": 7
+  },
+  "win_13": {
+    "take": "zhou6",
+    "start": 41.79,
+    "duration": 1.65,
+    "gain": 7
+  }
+}
