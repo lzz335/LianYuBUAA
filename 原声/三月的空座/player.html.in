@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三月的空座 · 钢琴独奏</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8edf0;color:#1d3140;font-family:"Microsoft YaHei",sans-serif}
+nav{position:sticky;top:0;z-index:5;background:#162f43;color:#fff;box-shadow:0 4px 12px #1c303322}
+main,nav>div{max-width:920px;margin:auto}nav>div{display:flex;align-items:center;gap:14px;padding:14px 18px}
+audio{height:36px;flex:1;min-width:100px}button{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;padding:0}
+nav button{padding:6px 12px;font-size:14px;border-radius:15px;background:#ffffff1a}
+nav button[aria-pressed=true]{background:#f7d39d;color:#243749}
+#count{font:14px Georgia;white-space:nowrap}
+article{background:#fffefa;padding:4.5% 6%;margin:20px auto;box-shadow:0 2px 10px #1c30330a}
+header{text-align:center;margin-bottom:3%;position:relative}
+header p{text-align:left;font-size:12px;letter-spacing:1px;color:#536f80;border-bottom:1px solid #96a7ad;padding-bottom:12px;margin:0}
+header p span{float:right;font:12px Georgia;letter-spacing:1.2px}
+h1{font:bold 34px SimSun,serif;letter-spacing:5px;margin:20px 0 12px}
+header div{font-size:13px;color:#5b7384}
+.part{margin:3.5% 0 2%;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ccd3d5;padding-top:12px}
+strong{font: bold 17px SimSun,serif;color:#284e60;letter-spacing:1px}
+.part span{font:14px SimSun,serif;color:#4a6576}
+.line{position:relative;display:flex;align-items:stretch;margin:10px 0 24px}
+.line em{position:absolute;left:-4%;bottom:8px;color:#698391;font:italic 14px Georgia}
+.cell{display:flex;position:relative;align-items:center;justify-content:space-between;width:25%;padding:25px 1.1% 8px}
+.cell:after{content:"";position:absolute;right:0;height:27px;bottom:7px;border-right:1px solid #718893}
+.cell:last-child:after{border-width:2px}
+.cell label{position:absolute;top:0;left:7%;color:#516c7b;font:italic 16px Georgia;pointer-events:none}
+.beat{display:flex;align-items:center;justify-content:space-around;flex:1}
+.beat+.beat{margin-left:7%}
+.cell b{position:relative;font:500 21px/1.18 "Times New Roman",serif;flex:1;text-align:center;color:#132430}
+.cell .long{flex:1.68}
+.short{border-bottom:1.4px solid #243443}
+.cell i{position:absolute;top:-3px;left:calc(50% - 1.5px);width:3px;height:3px;background:#1b2c40;border-radius:100%}
+.cell .dotted i{left:calc(50% - 4px)}
+.cell sup{font-size:.72em;position:absolute;right:calc(50% + .36em);top:-4px}
+.staff svg{display:block;width:100%;height:auto;overflow:visible;color:#182836}
+.staff{margin:3% 0}
+.measure{cursor:pointer}
+.cell.active,.cell:hover{background:#f8e7c9;border-radius:4px}
+.measure.active .note,.measure:hover .note{color:#b64a17;fill:#b64a17}
+footer{border-top:1px solid #a0b2ba;color:#516c7b;padding-top:12px;display:flex;justify-content:space-between;font-size:12px}
+footer b{font:12px Georgia;white-space:nowrap}
+aside{max-width:920px;margin:20px auto 32px;text-align:center;font-size:12px;color:#4d6572;padding:0 16px;line-height:1.9}
+aside a{color:inherit}
+@media screen{body:not(.sheet) .staves,body.sheet #number{display:none}}
+@media screen and (max-width:670px){
+nav>div{flex-wrap:wrap;gap:8px;justify-content:center;padding:8px}audio{flex:1 0 100%}
+article{margin:8px 0;padding:5%}h1{font-size:26px}header div{font-size:11px}.part strong{font-size:14px;white-space:nowrap}.part span{font-size:11px;text-align:right;max-width:64%}
+.line{flex-wrap:wrap;margin:0}.cell{width:50%;margin:6px 0 8px;padding:24px 2.5% 7px}.line em{display:none}.cell b{font-size:19px}.cell label{font-size:14px}
+.staves{overflow:auto}.staff{min-width:610px}.staves header,.staves .part,.staves footer{position:sticky;left:0}
+footer{font-size:10px;gap:8px}}
+@page{size:A4;margin:0}
+@media print{nav,aside{display:none}body{background:white}main{max-width:none}
+article{display:flex;flex-direction:column;justify-content:space-between;margin:0;width:210mm;height:296mm;padding:13mm 16mm 12mm;break-after:page;background:white;box-shadow:none}
+article:last-child{break-after:auto}header,.part,.line,.staff{margin:0}
+.cell.active,.cell:hover{background:none}.measure.active .note,.measure:hover .note{color:inherit;fill:inherit}
+.cell label{font-size:15px}.cell b{font-size:20px}.part{padding-top:10px}
+footer{font-size:11.5px}.part span{font-size:13px}}
+</style>
+<nav><div><audio controls preload="metadata" src="data:audio/mpeg;base64,@@AUDIO@@"></audio>
+<button id="simple" aria-pressed="true">简谱</button><button id="full" aria-pressed="false">双手谱</button>
+<button id="auto" aria-pressed="true">跟随</button><span id="count">01 / 32</span></div></nav>
+<main>@@PAGES@@</main>
+<aside>点击任意小节开始试听　·　关闭跟随后可自由翻阅　·　空格键播放或暂停<br>
+单音采样来自 Alexander Holm 的 <a href="https://github.com/Tonejs/audio/tree/master/salamander">Salamander Grand Piano</a>（<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>），本地处理音高、力度、踏板及混响。</aside>
+<script>
+const t=@@TIMES@@, audio=document.querySelector('audio'), get=id=>document.getElementById(id)
+const rows=[Array.from(document.querySelectorAll('.cell')),Array.from(document.querySelectorAll('.measure'))]
+let page=0,follow=true,now=-1
+function show(i,force=false){
+ if(now===i&&!force)return
+ now=i
+ rows.forEach(a=>a.forEach((el,j)=>el.classList.toggle('active',i===j)))
+ get('count').textContent=String(i+1).padStart(2,'0')+' / 32'
+ const el=rows[page][i],r=el.getBoundingClientRect()
+ if(follow&&(r.top<document.querySelector('nav').offsetHeight+12||r.bottom>innerHeight-24||r.right>innerWidth||r.left<0||force))
+  el.scrollIntoView({block:'center',inline:'nearest',behavior:'smooth'})
+}
+rows.forEach(a=>a.forEach((el,i)=>el.addEventListener('click',()=>{audio.currentTime=Math.max(0,t[i]-.04);audio.play();show(i)})))
+function update(){show(Math.max(0,Math.min(31,t.findLastIndex(s=>s<=audio.currentTime+.05))))}
+audio.addEventListener('timeupdate',update)
+audio.addEventListener('seeked',update)
+for(const [k,id] of ['simple','full'].entries())get(id).onclick=()=>{page=k;document.body.classList.toggle('sheet',!!k);get('simple').setAttribute('aria-pressed',!k);get('full').setAttribute('aria-pressed',!!k);show(Math.max(now,0),true)}
+get('auto').onclick=()=>{follow=!follow;get('auto').setAttribute('aria-pressed',follow);if(follow)show(Math.max(0,now),true)}
+document.onkeydown=e=>{if(e.code==='Space'&&e.target.tagName!=='AUDIO'){e.preventDefault();if(audio.paused)audio.play();else audio.pause()}}
+</script></html>

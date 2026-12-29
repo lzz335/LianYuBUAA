@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三月的空座 · 分轨试听</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f2ed;color:#19393e;font:15px "Microsoft YaHei",sans-serif;font-weight:400}
+main{max-width:960px;margin:auto;padding:38px 32px 26px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #abbdbb;padding-bottom:24px}
+h1{font:normal 42px SimSun,serif;letter-spacing:.09em;margin:0 0 12px}small{font:12px Georgia,serif;letter-spacing:.16em;color:#617578}
+p{font-size:14px;margin:0;color:#526a70;line-height:1.7}
+button,a{color:inherit;font:inherit}button{background:none;border:1px solid #c1cfcb;border-radius:6px;padding:8px 14px;cursor:pointer;transition:background .16s}
+button:hover{background:#dbe7e4}button[aria-pressed=true],#play{background:#174c50;border-color:#174c50;color:#fff}button:disabled{opacity:.6;cursor:wait}
+.controls,.presets,.seek,.channel,.label{display:flex;align-items:center;gap:10px}.controls{justify-content:space-between;margin:22px 0;font-size:14px}
+.presets{gap:6px}.presets button{min-width:85px}.seek{font:15px Consolas,monospace}.seek #play{font:15px "Microsoft YaHei";min-width:84px}
+#play:hover{background:#266065}.pane{border:1px solid #c9d2ce;background:#fffefa;border-radius:14px;padding:24px;box-shadow:0 8px 30px #19393e07}
+#timeline{position:relative;border-bottom:1px solid #d7deda;cursor:pointer;touch-action:pan-y}
+#waves{width:100%;height:220px;display:block}#mark{position:absolute;top:0;bottom:0;width:2px;background:#273638;pointer-events:none}#mark:before{content:'';position:absolute;top:-1px;left:-4px;border-top:8px solid #273638;border-left:5px solid transparent;border-right:5px solid transparent}
+#segments{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0 24px}
+#segments button{text-align:left;border:none;color:#4e6869;font-size:14px;padding:9px 8px}
+#segments b{display:block;margin-bottom:3px;font:12px Consolas;color:#718888}
+#segments .selected{color:#113b41;background:#e3eeea}
+.trackset{border-top:1px solid #dae1df;padding-top:12px}
+.channel{margin:12px 0;color:var(--color)}.channel:last-child{margin-bottom:0}.label{width:116px;gap:10px}
+.label:before{content:'';display:inline-block;width:12px;height:12px;background:var(--color);border-radius:50%}
+input{min-width:0;flex:1;accent-color:var(--color);cursor:pointer}output{color:#345458;font:14px Consolas;width:52px;text-align:right}
+.channel button{padding:5px 11px;font-size:13px}button.muted{opacity:.5;text-decoration:line-through}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:17px}.bottom p{font-size:13px}.bottom button{white-space:nowrap;font-size:14px}
+footer{margin-top:24px;color:#657a7c;font-size:11.5px;line-height:1.7}
+footer a{text-underline-offset:3px}#msg{min-height:20px}
+@media(max-width:700px){main{padding:22px 12px}header{align-items:start;flex-direction:column-reverse;gap:9px;padding-bottom:14px}h1{font-size:32px}p{font-size:13px}.controls{align-items:stretch;flex-direction:column;gap:14px;margin:14px 0}.presets button{flex:1;min-width:0;font-size:13px;padding:8px 5px}.seek{justify-content:space-between}.pane{padding:14px 10px}.channel{gap:6px;font-size:14px}.label{width:71px;gap:6px}.label:before{width:8px;height:8px}.channel button{padding:5px 8px}.channel output{width:40px;font-size:13px}#segments button{font-size:12px;padding:7px 2px;white-space:nowrap;text-align:center}#waves{height:174px}.bottom{align-items:start;flex-wrap:wrap}}
+</style>
+<main><header><div><h1>三月的空座</h1><p>钢琴、大提琴与中提琴　·　d 小调　·　6/8 拍</p></div><small>恋与 BUAA　 /　 WINTER　 03</small></header>
+<div class="controls"><div class="seek"><button id="play" disabled>载入中</button><span id="time">00:00 / 01:36</span><span id="bar">第 01 小节</span></div>
+<div class="presets"><button data-set="1,0,0">钢琴独奏</button><button data-set="1,1,1" aria-pressed="true">完整合奏</button><button data-set="0,1,1">只听弦乐</button></div></div>
+<div class="pane"><div id="timeline" role="slider" tabindex="0" aria-label="播放位置" aria-valuemin="0" aria-valuemax="96" aria-valuenow="0"><canvas id="waves"></canvas><div id="mark"></div></div><div id="segments"></div>
+<div class="trackset"></div></div>
+<div class="bottom"><p id="msg">点击波形或段落跳转。切换编制时，音乐会从同一位置继续。</p><button id="export" disabled>保存当前混音 WAV</button></div>
+<footer>钢琴单音　Alexander Holm · <a href="https://github.com/Tonejs/audio/tree/master/salamander">Salamander Grand Piano</a> / <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>，经本地移调、力度与混响处理。<br>弦乐单音　Versilian Studios · <a href="https://versilian-studios.com/vsco-community/">VSCO 2 Community Edition</a> / CC0。音频已嵌入本页，可离线使用。</footer></main>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),times=%%TIMES%%,peaks=%%PEAKS%%
+const colors=['#327e83','#b66a41','#77628d'],titles=['钢琴','大提琴','中提琴'],labels=['楼下','假如你回头','想说的话','空座']
+const ctx=new AudioContext({sampleRate:44100}),gain=colors.map(()=>{const g=ctx.createGain();g.connect(ctx.destination);return g})
+let parts=[],nodes=[],seconds=times[32]+2,pos=0,origin=0,playing=false,ready=false,levels=[1,1,1],recall=[1,1,1],solo=false
+const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0')
+const now=()=>playing?Math.min(seconds,Math.max(0,ctx.currentTime-origin)):pos
+const word='点击波形或段落跳转。切换编制时，音乐会从同一位置继续。'
+function update(){
+ const sec=now(),bar=Math.max(0,Math.min(31,times.findLastIndex(t=>t<=sec)))
+ if(playing&&sec>=seconds){stop();pos=0}
+ $('#time').textContent=clock(sec)+' / '+clock(seconds)
+ $('#bar').textContent='第 '+String(bar+1).padStart(2,'0')+' 小节'
+ $('#mark').style.left=100*sec/seconds+'%'
+ $('#timeline').setAttribute('aria-valuenow',Math.floor(sec))
+ all('#segments button').forEach((b,i)=>b.classList.toggle('selected',Math.floor(bar/8)===i))
+}
+
+function stop(){pos=now();playing=false;nodes.forEach(n=>{n.stop();n.disconnect()});nodes=[];$('#play').textContent='播放'}
+function begin(s){
+ if(!ready)return
+ ctx.resume()
+ if(playing)stop()
+ if(s>=seconds-.005)s=0
+ const at=ctx.currentTime+.025
+ origin=at-s;pos=s
+ nodes=parts.map((p,i)=>{const n=ctx.createBufferSource();n.buffer=p;n.connect(gain[i]);n.start(at,s);return n})
+ playing=true;$('#play').textContent='暂停';update()
+}
+function seek(s){s=Math.max(0,Math.min(s,seconds));if(playing)begin(s);else{pos=s;update()}}
+function toggle(){if(!ready)return;if(playing){stop();update()}else begin(pos)}
+$('#play').onclick=toggle
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}})
+$('#timeline').onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();seek(now()+(e.key==='ArrowRight'?3:-3))}}
+$('#timeline').onclick=e=>{const r=$('#timeline').getBoundingClientRect();seek(seconds*(e.clientX-r.left)/r.width)}
+function paint(){
+ const cv=$('#waves'),w=cv.clientWidth,h=cv.clientHeight,d=window.devicePixelRatio||1
+ cv.width=w*d;cv.height=h*d;const c=cv.getContext('2d');c.scale(d,d)
+ c.strokeStyle='#d9e2df';c.lineWidth=1
+ for(const t of times.slice(1,32)){c.beginPath();c.moveTo(t/seconds*w,0);c.lineTo(t/seconds*w,h);c.globalAlpha=times.indexOf(t)%8===0?.95:.32;c.stroke()}
+ c.globalAlpha=1
+ peaks.forEach((arr,i)=>{const y=h/3*(i+.5);c.fillStyle=colors[i];c.globalAlpha=.24;c.fillRect(0,y,w,1);c.globalAlpha=levels[i]===0?.1:.8;arr.forEach((x,j)=>{const dx=w/arr.length,amp=x*.01*h/6*.94*Math.max(.36,Math.sqrt(levels[i]));c.fillRect(j*dx,y-amp,Math.max(.8,dx*.8),2*amp)})})
+}
+function apply(){
+ solo=levels[0]===0&&levels[1]+levels[2]>0
+
+ levels.forEach((v,i)=>{const row=all('.channel')[i];row.querySelector('input').value=Math.round(v*100);row.querySelector('output').textContent=Math.round(v*100)+'%';const b=row.querySelector('button');b.textContent=v?'静音':'恢复';b.classList.toggle('muted',!v)
+ gain[i].gain.setTargetAtTime(v,ctx.currentTime,.025)})
+ all('[data-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===levels.join(','))))
+ $('#msg').textContent=levels.every(v=>v===0)?'所有乐器都已静音。':solo?'弦乐从 00:13 开始，点击这里可直接听第一次进入。':word
+ $('#msg').style.cursor=solo?'pointer':'auto'
+ $('#export').disabled=!ready||!levels.some(Boolean)
+ paint()
+}
+$('#msg').onclick=()=>{if(solo)begin(12.8)}
+all('[data-set]').forEach(b=>b.onclick=()=>{levels=b.dataset.set.split(',').map(Number);apply()})
+labels.forEach((title,i)=>{const b=document.createElement('button'),t=i?times[i*8]:0;b.innerHTML='<b>'+clock(t)+'</b>'+title;b.onclick=()=>begin(t);$('#segments').appendChild(b)})
+titles.forEach((title,i)=>{const r=document.createElement('div');r.className='channel';r.style.setProperty('--color',colors[i]);r.innerHTML='<div class="label">'+title+'</div><input aria-label="'+title+'音量" type="range" min="0" max="100" value="100"><output>100%</output><button>静音</button>';r.querySelector('input').oninput=e=>{levels[i]=+e.target.value/100;if(levels[i])recall[i]=levels[i];apply()};r.querySelector('button').onclick=()=>{if(levels[i]){recall[i]=levels[i];levels[i]=0}else levels[i]=recall[i];apply()};$('.trackset').appendChild(r)})
+function wav(){
+ const n=parts[0].length,sr=parts[0].sampleRate
+ const data=new ArrayBuffer(44+n*4),v=new DataView(data)
+ const put=(j,s)=>{for(let k=0;k<s.length;k++)v.setUint8(j+k,s.charCodeAt(k))}
+ put(0,'RIFF');v.setUint32(4,36+n*4,true);put(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,sr,true);v.setUint32(28,sr*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);put(36,'data');v.setUint32(40,n*4,true)
+ for(let c=0;c<2;c++){const [a,b,d]=parts.map(p=>p.getChannelData(c))
+ for(let i=0;i<n;i++){let x=a[i]*levels[0]+b[i]*levels[1]+d[i]*levels[2]
+ if(Math.abs(x)>.82&&levels[1]+levels[2]>0)x=Math.sign(x)*(.82+.065*Math.tanh((Math.abs(x)-.82)/.065))
+ v.setInt16(44+i*4+c*2,Math.min(32767,Math.max(-32768,Math.round(x*32768))),true)}}
+ return new Blob([data],{type:'audio/wav'})
+}
+$('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(wav());a.download='三月的空座-'+levels.map(v=>Math.round(v*100)).join('-')+'.wav';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),25000)}
+window.onresize=paint;update();apply()
+async function load(encoded){
+ for(const src of encoded){const raw=atob(src),bytes=new Uint8Array(raw.length);for(let k=0;k<raw.length;k++)bytes[k]=raw.charCodeAt(k);parts.push(await ctx.decodeAudioData(bytes.buffer))}
+ seconds=parts[0].duration;ready=true;$('#play').disabled=false;$('#play').textContent='播放';apply();update();requestAnimationFrame(function tick(){if(playing)update();requestAnimationFrame(tick)})
+}
+load(%%DATA%%).catch(()=>$('#msg').textContent='当前浏览器无法解码分轨，请用新版 Chrome 或 Edge 打开。')
+</script></html>

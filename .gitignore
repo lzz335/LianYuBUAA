@@ -16,3 +16,27 @@
 __pycache__/
 Thumbs.db
 .DS_Store
+
+# Local references, exported chats, voice models and signing material
+/参考照片/
+/真人照片/
+/原始素材/
+/聊天记录/
+/artifacts/
+**/private/
+**/.env
+**/*真人照片*
+**/*聊天记录导出*
+*.p8
+*.kdbx
+*.mobileprovision
+*.safetensors
+*.onnx
+*.npz
+*.pth
+*.db
+*.sqlite*
+*.log
+*.pdb
+*.user
+*.local

@@ -1,13 +1,13 @@
 $ErrorActionPreference="Stop"
 Set-Location $PSScriptRoot
 function Confirm-BuildStep { if($LASTEXITCODE -ne 0){ throw "构建失败，退出码 $LASTEXITCODE" } }
-New-Item -ItemType Directory -Path '../发行版/有声版-v1.2' -Force | Out-Null
+New-Item -ItemType Directory -Path '../发行版/有声版-v1.5' -Force | Out-Null
 node prepare-voice.cjs
 Confirm-BuildStep
 & ./icons.ps1
 $tools='cache/android-15'
 $sdk='cache/android-35/android.jar'
-$out='../发行版/有声版-v1.2/第五首之后-冬日篇-v1.2.apk'
+$out='../发行版/有声版-v1.5/第五首之后-冬日篇-v1.5.apk'
 & "$tools/aapt2.exe" compile --dir work/res -o work/res.zip
 Confirm-BuildStep
 & "$tools/aapt2.exe" link -I $sdk -A work/voiced --manifest voice/AndroidManifest.xml -o work/unpacked.apk work/res.zip
@@ -49,5 +49,3 @@ Confirm-BuildStep
 & "$tools/aapt2.exe" dump badging $out
 Confirm-BuildStep
 Get-Item $out | Select-Object Name,Length
-
-

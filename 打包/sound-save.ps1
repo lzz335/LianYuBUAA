@@ -12,7 +12,7 @@ foreach($item in $items){
  $path=Join-Path $dest $item.name
  if(!(Test-Path -LiteralPath $path)){
   $info=[System.Diagnostics.ProcessStartInfo]::new()
-  $info.FileName=(Get-Command python -CommandType Application).Source
+  $info.FileName=(Get-Command python -CommandType Application | Select-Object -First 1).Source
   $info.Arguments='-I "'+$helper+'"'
   $info.WorkingDirectory=$dest
   $info.CreateNoWindow=$true

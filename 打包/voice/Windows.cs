@@ -8,7 +8,7 @@ using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 [assembly:AssemblyTitle("第五首之后，还来吗？")]
 [assembly:AssemblyProduct("第五首之后，还来吗？ · 冬日篇")]
-[assembly:AssemblyVersion("1.2.0.0")]
+[assembly:AssemblyVersion("1.5.0.0")]
 internal static class Entry {
     internal static string Folder;
     internal static string Test;
@@ -23,7 +23,7 @@ internal static class Entry {
     [STAThread] static int Main(string[] args){
         Test=args.Length==1 && (args[0]=="--check1" || args[0]=="--check2")?args[0]:null;
         try {
-            Folder=Test==null?Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"FifthSongWinter"):Path.Combine(Path.GetTempPath(),"FifthSongTestAudio11");
+            Folder=Test==null?Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"FifthSongWinter"):Path.Combine(Path.GetTempPath(),"FifthSongTestAudio15");
             Directory.CreateDirectory(Folder);
             AppDomain.CurrentDomain.AssemblyResolve+=delegate(object sender,ResolveEventArgs e){
                 string n=new AssemblyName(e.Name).Name;
@@ -121,9 +121,9 @@ internal sealed class WinterWindow:Form{
             await Task.Delay(480);
             var core=panel.CoreWebView2;
             var log=await core.ExecuteScriptAsync("[$('view').naturalWidth,Object.keys(story).length,mode]");
-            if(!log.Contains("1672")||!log.Contains("37"))throw new Exception(log);
+            if(!log.Contains("1672")||!log.Contains("52"))throw new Exception(log);
             if(Entry.Test=="--check1"){
-                await core.ExecuteScriptAsync("$('start').click();for(let j=0;j<8;j++)next();$('save').click();$('content').querySelectorAll('button')[1].click()");
+                await core.ExecuteScriptAsync("$('start').click();while(path.at(-1)==='hello')next();for(let j=0;j<8;j++)next();$('save').click();$('content').querySelectorAll('button')[1].click()");
             }else{
                 string progress=await core.ExecuteScriptAsync("data.slots[0].i");
                 if(progress!="8")throw new Exception("save check "+progress);
@@ -139,15 +139,25 @@ internal sealed class WinterWindow:Form{
             await core.ExecuteScriptAsync("load({path:['spring'],i:2})");
             await Task.Delay(600);
             var piano=await core.ExecuteScriptAsync("[active,decks.dusk.currentTime>0,Math.round(decks.dusk.duration*10)]");
-            if(piano!="[\"dusk\",true,655]")throw new Exception("piano "+piano);
+            if(piano!="[\"dusk\",true,962]")throw new Exception("piano "+piano);
             await core.ExecuteScriptAsync("next()");
             await Task.Delay(1350);
             if(await core.ExecuteScriptAsync("decks.dusk.paused&&decks.dusk.volume===0")!="true")throw new Exception("piano fade");
             result+=piano;
+            var map=await core.ExecuteScriptAsync(@"(()=>{
+                load({path:['start','keep','fork','snow','dating'],i:1});
+                $('timeline').click();
+                const count=document.querySelectorAll('.mapJump').length;
+                document.querySelectorAll('.mapJump')[1].click();
+                const good=path.join('/')==='start/keep/fork'&&!$('ask').hidden;
+                $('timeline').click();$('undoRewind').click();
+                return [count,good,path.at(-1),i]
+            })()");
+            if(map!="[3,true,\"dating\",1]")throw new Exception("story map "+map);
+            result+=map;
             using(var fs=File.Create(Path.Combine(Entry.Folder,"screen.png")))await core.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,fs);
             File.WriteAllText(Path.Combine(Entry.Folder,"check.txt"),Entry.Test+" OK "+log+" "+result);
             Close();
         }catch(Exception ex){Entry.Fail(ex);Close();}
     }
 }
-

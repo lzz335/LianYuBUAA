@@ -1,0 +1,452 @@
+{
+  "counter_4": {
+    "take": "za14",
+    "start": 0.56,
+    "duration": 4.08,
+    "gain": 7
+  },
+  "counter_6": {
+    "take": "za14",
+    "start": 5.21,
+    "duration": 4.8,
+    "gain": 7
+  },
+  "canteen_2": {
+    "take": "za14",
+    "start": 10.58,
+    "duration": 2.18,
+    "gain": 7
+  },
+  "canteen_5": {
+    "take": "za14",
+    "start": 13.48,
+    "duration": 5.58,
+    "gain": 7
+  },
+  "doggy_4": {
+    "take": "za14",
+    "start": 19.69,
+    "duration": 3.63,
+    "gain": 7
+  },
+  "testuser_3": {
+    "take": "za14",
+    "start": 23.92,
+    "duration": 3.76,
+    "gain": 7
+  },
+  "breakfast_2": {
+    "take": "za14",
+    "start": 28.14,
+    "duration": 3.33,
+    "gain": 7
+  },
+  "breakfast_8": {
+    "take": "za14",
+    "start": 32.32,
+    "duration": 3.08,
+    "gain": 7
+  },
+  "ear_1": {
+    "take": "za14",
+    "start": 35.99,
+    "duration": 2.7,
+    "gain": 7
+  },
+  "ear_5": {
+    "take": "za14",
+    "start": 39.3,
+    "duration": 6.7,
+    "gain": 7
+  },
+  "ear_7": {
+    "take": "zb14",
+    "start": 0.65,
+    "duration": 4.15,
+    "gain": 7
+  },
+  "bell_2": {
+    "take": "zb14",
+    "start": 5.51,
+    "duration": 3.82,
+    "gain": 7
+  },
+  "steps_2": {
+    "take": "zb14",
+    "start": 9.89,
+    "duration": 2.85,
+    "gain": 7
+  },
+  "steps_5": {
+    "take": "zb14",
+    "start": 13.3,
+    "duration": 2.7,
+    "gain": 7
+  },
+  "mixdesk_4": {
+    "take": "zb14",
+    "start": 16.68,
+    "duration": 5.63,
+    "gain": 6.64
+  },
+  "mixdesk_7": {
+    "take": "zb14",
+    "start": 22.98,
+    "duration": 1.91,
+    "gain": 7
+  },
+  "mixdesk_9": {
+    "take": "zb14",
+    "start": 25.45,
+    "duration": 2.74,
+    "gain": 6.94
+  },
+  "publicmix_1": {
+    "take": "zb14",
+    "start": 28.96,
+    "duration": 3.65,
+    "gain": 7
+  },
+  "publicmix_7": {
+    "take": "zb14",
+    "start": 33.41,
+    "duration": 3.46,
+    "gain": 7
+  },
+  "onepair_1": {
+    "take": "zb14",
+    "start": 37.43,
+    "duration": 4.34,
+    "gain": 7
+  },
+  "onepair_5": {
+    "take": "zc14",
+    "start": 0.63,
+    "duration": 3.19,
+    "gain": 2.18
+  },
+  "onepair_8": {
+    "take": "zc14",
+    "start": 4.48,
+    "duration": 2.58,
+    "gain": 5.44
+  },
+  "pad_1": {
+    "take": "zc14",
+    "start": 7.86,
+    "duration": 3.78,
+    "gain": 6.49
+  },
+  "pad_4": {
+    "take": "zc14",
+    "start": 12.34,
+    "duration": 3.86,
+    "gain": 7
+  },
+  "bridge_2": {
+    "take": "zc14",
+    "start": 16.8,
+    "duration": 2.82,
+    "gain": 7
+  },
+  "bridge_5": {
+    "take": "zc14",
+    "start": 20.22,
+    "duration": 4.87,
+    "gain": 7
+  },
+  "bridge_8": {
+    "take": "zc14",
+    "start": 25.82,
+    "duration": 3.68,
+    "gain": 7
+  },
+  "backstep_0": {
+    "take": "zc14",
+    "start": 30.28,
+    "duration": 4.79,
+    "gain": 7
+  },
+  "backstep_2": {
+    "take": "zc14",
+    "start": 35.79,
+    "duration": 4.51,
+    "gain": 7
+  },
+  "backstep_6": {
+    "take": "zc14",
+    "start": 41.47,
+    "duration": 3.53,
+    "gain": 7
+  },
+  "counter_2": {
+    "take": "solo14",
+    "start": 38.07,
+    "duration": 2.45,
+    "gain": 2.9
+  },
+  "counter_7": {
+    "take": "solo14",
+    "start": 41.12,
+    "duration": 1.53,
+    "gain": -0.42
+  },
+  "canteen_1": {
+    "take": "solo14",
+    "start": 43.2,
+    "duration": 1.81,
+    "gain": 0.83
+  },
+  "doggy_1": {
+    "take": "solo14",
+    "start": 45.64,
+    "duration": 3.34,
+    "gain": 4.6
+  },
+  "testuser_2": {
+    "take": "solo14",
+    "start": 49.53,
+    "duration": 4.75,
+    "gain": 3.97
+  },
+  "breakfast_3": {
+    "take": "solo14",
+    "start": 54.85,
+    "duration": 2.52,
+    "gain": 0.53
+  },
+  "ear_2": {
+    "take": "ja14",
+    "start": 20.64,
+    "duration": 2.05,
+    "gain": 7
+  },
+  "steps_1": {
+    "take": "solo14",
+    "start": 58.01,
+    "duration": 2.39,
+    "gain": 0.56
+  },
+  "mixdesk_2": {
+    "take": "solo14",
+    "start": 61.09,
+    "duration": 3.52,
+    "gain": 2.28
+  },
+  "mixdesk_6": {
+    "take": "ja14",
+    "start": 30.77,
+    "duration": 1.09,
+    "gain": 7
+  },
+  "publicmix_0": {
+    "take": "ja14",
+    "start": 32.68,
+    "duration": 4.4,
+    "gain": 7
+  },
+  "onepair_0": {
+    "take": "solo14",
+    "start": 65.15,
+    "duration": 4.07,
+    "gain": 6.55
+  },
+  "onepair_7": {
+    "take": "ja14",
+    "start": 42.71,
+    "duration": 1.49,
+    "gain": 7
+  },
+  "onepair_10": {
+    "take": "solo14",
+    "start": 69.91,
+    "duration": 2.35,
+    "gain": 1.86
+  },
+  "pad_3": {
+    "take": "solo14",
+    "start": 72.83,
+    "duration": 1.5,
+    "gain": 0.71
+  },
+  "bridge_4": {
+    "take": "ja14",
+    "start": 50.1,
+    "duration": 2.57,
+    "gain": 7
+  },
+  "backstep_3": {
+    "take": "solo14",
+    "start": 75.0,
+    "duration": 2.83,
+    "gain": 0.64
+  },
+  "start_2": {
+    "take": "solo14",
+    "start": 0.4,
+    "duration": 3.61,
+    "gain": 5.23
+  },
+  "start_7": {
+    "take": "jack14",
+    "start": 4.75,
+    "duration": 3.21,
+    "gain": 4.58
+  },
+  "start_10": {
+    "take": "solo14",
+    "start": 4.59,
+    "duration": 2.17,
+    "gain": 5.19
+  },
+  "start_15": {
+    "take": "jack14",
+    "start": 11.36,
+    "duration": 2.06,
+    "gain": 5.59
+  },
+  "fork_3": {
+    "take": "solo14",
+    "start": 7.37,
+    "duration": 2.29,
+    "gain": 2.29
+  },
+  "fork_8": {
+    "take": "jack14",
+    "start": 17.1,
+    "duration": 2.98,
+    "gain": 4.55
+  },
+  "coach_4": {
+    "take": "solo14",
+    "start": 10.28,
+    "duration": 2.98,
+    "gain": 4.76
+  },
+  "business_5": {
+    "take": "solo14",
+    "start": 13.84,
+    "duration": 4.33,
+    "gain": 6.37
+  },
+  "snow_3": {
+    "take": "jack14",
+    "start": 29.16,
+    "duration": 2.41,
+    "gain": 7
+  },
+  "winter_5": {
+    "take": "solo14",
+    "start": 18.7,
+    "duration": 4.15,
+    "gain": 5.36
+  },
+  "answer_4": {
+    "take": "jack14",
+    "start": 37.0,
+    "duration": 3.49,
+    "gain": 0.69
+  },
+  "fifth_1": {
+    "take": "solo14",
+    "start": 23.36,
+    "duration": 3.04,
+    "gain": 5.58
+  },
+  "chair_1": {
+    "take": "jack14",
+    "start": 44.71,
+    "duration": 2.09,
+    "gain": 5.52
+  },
+  "hello_3": {
+    "take": "jack14",
+    "start": 47.39,
+    "duration": 2.44,
+    "gain": 7
+  },
+  "hello_5": {
+    "take": "solo14",
+    "start": 27.0,
+    "duration": 2.3,
+    "gain": 7
+  },
+  "hello_7": {
+    "take": "solo14",
+    "start": 29.91,
+    "duration": 1.89,
+    "gain": 0.51
+  },
+  "hello_9": {
+    "take": "jack14",
+    "start": 55.92,
+    "duration": 1.9,
+    "gain": 7
+  },
+  "hello_14": {
+    "take": "jack14",
+    "start": 58.63,
+    "duration": 2.2,
+    "gain": 3.31
+  },
+  "hello_17": {
+    "take": "solo14",
+    "start": 32.41,
+    "duration": 2.13,
+    "gain": 3.73
+  },
+  "hello_20": {
+    "take": "jack14",
+    "start": 64.16,
+    "duration": 1.24,
+    "gain": 5.8
+  },
+  "hello_22": {
+    "take": "solo14",
+    "start": 35.17,
+    "duration": 2.32,
+    "gain": 6.39
+  },
+  "hello_2": {
+    "take": "zhou14",
+    "start": 0.47,
+    "duration": 3.93,
+    "gain": 7
+  },
+  "hello_4": {
+    "take": "zhou14",
+    "start": 5.07,
+    "duration": 1.63,
+    "gain": 7
+  },
+  "hello_8": {
+    "take": "zhou14",
+    "start": 7.29,
+    "duration": 2.85,
+    "gain": 7
+  },
+  "hello_11": {
+    "take": "zhou14",
+    "start": 10.55,
+    "duration": 2.91,
+    "gain": 7
+  },
+  "hello_13": {
+    "take": "zhou14",
+    "start": 14.1,
+    "duration": 3.58,
+    "gain": 7
+  },
+  "hello_15": {
+    "take": "zhou14",
+    "start": 18.37,
+    "duration": 1.93,
+    "gain": 7
+  },
+  "hello_21": {
+    "take": "zhou14",
+    "start": 21.4,
+    "duration": 0.59,
+    "gain": 7
+  }
+}

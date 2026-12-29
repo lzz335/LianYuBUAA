@@ -1,6 +1,7 @@
 // Audio is packaged locally. A new sentence always takes priority over previous speech.
-const musicTitles={winter:'星期四的琴房',spark:'大份薯条',dusk:'三月的空座'};
-const voice=new Audio(), decks={winter:track,spark:new Audio(),dusk:new Audio()};
+const musicTitles={winter:'星期四的琴房',spark:'大份薯条',dusk:'三月的空座',arcade:'存档点',buns:'西门七点，店休',bells:'连廊有回声 · 车铃',foot:'连廊有回声 · 脚步',draft:'未发送的第三行',bus:'早班车的右耳'};
+const voice=new Audio(), decks={winter:track};
+for(const key of Object.keys(musicTitles))if(key!=='winter')decks[key]=new Audio();
 const volumes=data.mix=Object.assign({bg:data.music===false?0:38,zhou:95,jian:95},data.mix);
 let active='',talking='',voiceKey='',touched=false,preview='',voiceSerial=0,voiceTimer;
 for(const [key,deck] of Object.entries(decks)){
@@ -9,7 +10,13 @@ for(const [key,deck] of Object.entries(decks)){
 function score(){
  const id=path.at(-1);
  if(preview)return preview;
- if(mode==='end')return ['01','09'].includes(node().end[0])?'winter':'dusk';
+ if(id==='hello')return i<12?'arcade':'winter';
+ if(['counter','canteen','doggy','testuser','breakfast'].includes(id))return 'buns';
+ if(['pad','bridge','backstep'].includes(id))return 'arcade';
+ if(['bell','steps','mixdesk','publicmix'].includes(id))return path.includes('bell')?'bells':'foot';
+ if(['win','onepair'].includes(id))return 'bus';
+ if(['proof','private','sent','secretEnd','secretNo','proofEnd'].includes(id))return 'draft';
+ if(mode==='end')return node().end[0]==='01'?'winter':'dusk';
  // Leave the question and the reply unscored, through the two calendar alerts.
  if(id==='spring'&&i>=3)return '';
  if(['last','once','forever','springEnd'].includes(id)||id==='chair'&&i>=7||id==='sentReply'&&i>=1)return '';
@@ -19,7 +26,7 @@ function score(){
 }
 function music(){
  const key=score();
- if(key==='dusk'&&active!=='dusk'&&decks.dusk.paused)decks.dusk.currentTime=0;
+ if(key&&active!==key&&decks[key].paused)decks[key].currentTime=0;
  active=key;
  $('bgm').textContent=(volumes.bg||volumes.zhou||volumes.jian)?'♫ 声音':'♫ 静音';
  if(!touched||document.hidden)return;
@@ -101,6 +108,21 @@ function stage(){
  let bg='room',pose='',dim=false;
  const expression=(...steps)=>{for(const [at,p] of steps)if(j>=at)pose=p};
  switch(id){
+ case 'hello':bg=j<12?'lab':j<19?'room':'jack';break;
+ case 'counter':bg='lab';expression([1,'phone'],[4,'blush'],[6,'shock'],[8,'grin']);break;
+ case 'canteen':bg='diner';expression([1,'laugh'],[3,''],[5,'gentle']);break;
+ case 'doggy':bg='diner';expression([0,'blush'],[3,'shock'],[4,'laugh']);break;
+ case 'testuser':bg='diner';expression([0,'phone'],[2,'shock'],[4,'blush']);break;
+ case 'breakfast':bg='path';expression([1,'phone'],[2,'gentle'],[4,''],[8,'blush']);break;
+ case 'ear':bg=j<3?'path':'arc';expression([0,'phone'],[1,'gentle'],[3,''],[7,'blush']);break;
+ case 'bell':bg='arc';expression([2,'laugh'],[3,'']);break;
+ case 'steps':bg='arc';expression([2,'grin'],[3,''],[5,'blush']);break;
+ case 'mixdesk':bg=j<2?'arc':'room';expression([2,'gentle'],[4,'hurt'],[8,'phone'],[9,'gentle']);break;
+ case 'publicmix':bg=j<2?'room':j<8?'fair':'arc';expression([1,'laugh'],[2,''],[7,'gentle'],[8,'']);break;
+ case 'onepair':bg=j<2?'room':j<5?'arc':'path';expression([1,'laugh'],[2,''],[6,'blush'],[8,'gentle'],[10,'blush'],[11,'']);break;
+ case 'pad':bg=j<2?'fair':'room';expression([1,'grin'],[2,''],[4,'gentle'],[5,'']);break;
+ case 'bridge':bg=j<9?'room':'lab';expression([2,'gentle'],[3,''],[5,'blush'],[6,''],[8,'laugh'],[9,''],[10,'gentle']);break;
+ case 'backstep':expression([0,'gentle'],[2,'hurt'],[4,'shock'],[5,''],[6,'blush']);break;
  case 'start':
    if(j<4)bg='lab';
    else if(j>=22)bg='song';
@@ -128,7 +150,7 @@ function stage(){
  case 'noise':if(j<3)bg='song';else expression([3,'shock'],[4,'gentle'],[5,'blush'],[7,'laugh'],[8,'gentle']);break;
  case 'fifth':bg=j<4?'fair':'room';expression([2,'gentle'],[3,''],[5,'gentle']);break;
  case 'chair':expression([1,'gentle'],[2,'blush'],[3,''],[4,'blush']);if(j>=5){bg='pact';pose=''}break;
- case 'win':bg=j<5?'pact':j<9?'lab':j<13?'path':'snow';if(j>=10&&j<13)pose='phone';break;
+ case 'win':bg=j<5?'pact':j<9?'lab':j===9?'jack':j<13?'path':'snow';if(j>=10&&j<13)pose='phone';break;
  }
  paint(bg,pose,dim);data.gallery[bg]=true;
 }
