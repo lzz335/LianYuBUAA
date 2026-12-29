@@ -6,7 +6,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));let n=0,buf='',sid,callbacks={};
 const call=(method,params={},sessionId=sid)=>new Promise((resolve,reject)=>{callbacks[++n]=[resolve,reject];browser.stdio[3].write(JSON.stringify({method,params,id:n,sessionId})+'\0')});
 browser.stdio[4].setEncoding('utf8').on('data',d=>{buf+=d;while(buf.includes('\0')){let k=buf.indexOf('\0'),msg=JSON.parse(buf.slice(0,k));buf=buf.slice(k+1);if(msg.id){callbacks[msg.id][msg.error?1:0](msg.error||msg.result);delete callbacks[msg.id]}else if(msg.method==='Runtime.exceptionThrown')console.error(msg.params.exceptionDetails.exception.description)}});
 async function run(expression){const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception.description);return r.result.value}
-const screen=async name=>{await wait(540);const x=await call('Page.captureScreenshot',{format:'jpeg',quality:92});fs.writeFileSync(path.join('work/check15',name+'.jpg'),Buffer.from(x.data,'base64'))};
+const screen=async name=>{await wait(540);const x=await call('Page.captureScreenshot',{format:'jpeg',quality:92});fs.writeFileSync(path.join('work/check151',name+'.jpg'),Buffer.from(x.data,'base64'))};
 const size=(width,height)=>call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
 (async()=>{
  const {targetId}=await call('Target.createTarget',{url:'about:blank'});sid=(await call('Target.attachToTarget',{targetId,flatten:true})).sessionId;
@@ -16,7 +16,7 @@ const size=(width,height)=>call('Emulation.setDeviceMetricsOverride',{width,heig
  const server=require("http").createServer((req,res)=>{
     const file=path.basename(req.url);
     if(!/^(index\.html|[a-z]+\.png)$/.test(file)){res.writeHead(404);res.end();return;}
-    res.writeHead(200,{"Content-Type":file==="index.html"?"text/html; charset=utf-8":"image/png"});res.end(fs.readFileSync("work/check15/assets/"+file));
+    res.writeHead(200,{"Content-Type":file==="index.html"?"text/html; charset=utf-8":"image/png"});res.end(fs.readFileSync("work/check151/assets/"+file));
  });
  await new Promise(r=>server.listen(0,"127.0.0.1",r));server.unref();
  await call("Page.navigate",{url:"http://127.0.0.1:"+server.address().port+"/index.html"});
@@ -28,8 +28,9 @@ const size=(width,height)=>call('Emulation.setDeviceMetricsOverride',{width,heig
  assert(await run("data.name==='杰克·苏'&&Object.keys(musicTitles).length===9"));
  await tap('#timeline');assert(await run("pop&&!!document.querySelector('.mapEmpty')"));await tap('#x');
  // Load an old save format. 'keep' and 'redo' lead to the same fork, but their histories differ.
- await run(`delete data.v14;delete data.trails;delete data.returns;Object.assign(data,{name:'小简',found:{},gallery:{},slots:[{path:['start','redo','fork','film'],i:2,name:'阿简'}],last:{path:['start','keep','fork','snow','dating','winter','spring','springEnd','once'],i:0,name:'小简'}});persist()`);
+ await run(`delete data.v151;delete data.v14;delete data.trails;delete data.returns;Object.assign(data,{name:'小简',found:{},gallery:{},slots:[{path:['start','redo','fork','film'],i:2,name:'阿简'},{path:['hello'],i:20},{path:['hello'],i:7},{path:['win'],i:10}],last:{path:['start','keep','fork','snow','dating','winter','spring','springEnd','once'],i:0,name:'小简'}});persist()`);
  await call("Page.reload");await wait(1200);
+ assert(await run("data.slots[1].i===story.hello.meeting&&data.slots[2].i===0&&data.slots[3].i===10+story.win.extra"));
  await tap('#timeline');await screen('故事线-横屏');console.log(await run("[data.last,Object.keys(trails)]"));
  assert(await run("pop&&document.querySelectorAll('.mapCard').length===4&&trails['start/redo/fork'].seen.join()==='film'"));
  await tap('.mapTabs button:nth-child(2)');await screen('所有分支');
@@ -49,7 +50,17 @@ const size=(width,height)=>call('Emulation.setDeviceMetricsOverride',{width,heig
  await run('home()');await size(844,390);
  console.log('Legacy save, route prefix, undo across reload, keyboard and spoiler checks passed');
  await run("data.name='杰克·苏'");await tap("#start");assert(await run("path[0]==='hello'&&active==='arcade'"));
- await run("while(i<20)next()");await screen('网友申请见面');assert(await run("voiceKey==='hello_20'&&$('view').dataset.key==='jack'"));
+ for(const key of ['broken','address','letter','typing','pair','meet','tea']){
+   await run("load({path:['hello'],i:story.hello.lines.findIndex(x=>x[2]==='"+key+"')})");
+   assert(await run("!$('attachment').hidden&&$('attachment').dataset.key==='"+key+"'&&$('attachment').getBoundingClientRect().bottom<$('box').getBoundingClientRect().top"));
+   await screen(key);
+   if(key==='address'){
+     await tap('#attachment button');await screen('address-big');assert(await run("pop&&i===16"));await tap('#x');
+     await run("toggle()");assert(await run("$('attachment').hidden"));await run("toggle()");assert(await run("!$('attachment').hidden"));
+     await size(390,844);await screen('address-phone');await size(844,390);
+   }
+ }
+ await run("load({path:['hello'],i:story.hello.meeting})");await screen('包邮九月到');assert(await run("voiceKey==='hello_'+i&&$('view').dataset.key==='jack'"));
  await run("while(path[0]==='hello')next();prev();if(path[0]!=='hello')throw Error('prologue');next()");await tap("#line");await wait(400);
  const state=await run("[mode,i,active,voiceKey,voice.currentTime,decks[active].currentTime]");
  console.log(state);assert(state[1]===1&&state[3]==="start_1"&&state[4]>0&&state[5]>0);
@@ -64,8 +75,8 @@ const size=(width,height)=>call('Emulation.setDeviceMetricsOverride',{width,heig
  await wait(4400);assert(await run("i>9"));
  await run("stop();home()");
  const decoded=await run("(async()=>{const ctx=new AudioContext();let count=0;for(const [key,url] of Object.entries(theme)){const data=atob(url.split(',')[1]);const a=Uint8Array.from(data,c=>c.charCodeAt(0));const v=await ctx.decodeAudioData(a.buffer);if(v.duration<.18||!v.getChannelData(0).some(s=>Math.abs(s)>.002))throw Error(key);count++}await ctx.close();return count})()");
- console.log("Decoded non-silent clips",decoded);assert.equal(decoded,222);
- for(const [id,j] of [['ear',4],['start',15],['start',17],['secret',4],['fifth',2],['springEnd',0],['snow',1]]){
+ console.log("Decoded non-silent clips",decoded);assert.equal(decoded,Object.keys(require("./voice/local-tts/dialogue.cjs")).length+9);
+ for(const [id,j] of [['chair',3],['win',14],['ear',4],['start',15],['start',17],['secret',4],['fifth',2],['springEnd',0],['snow',1]]){
    await run("load({path:['"+id+"'],i:"+j+"})");await screen(id+j);
  }
  await run("volumes.zhou=0;volumes.jian=0;home()");
@@ -85,7 +96,7 @@ const size=(width,height)=>call('Emulation.setDeviceMetricsOverride',{width,heig
   if(end==='07'&&!unlocked())throw Error('locked');
   load({path:[end==='07'?'secret':'hello'],i:0});
   let count=0;
-  while(mode==='play'&&count++<160){
+  while(mode==='play'&&count++<240){
    if($('line').textContent.includes('{{')||$('line').getBoundingClientRect().bottom>$('quick').getBoundingClientRect().top)issues.push(path.at(-1)+'/'+i);
    if(i===node().lines.length){const k=route.shift();$('ask').querySelectorAll('button')[k].click()}else next();
   }
@@ -109,7 +120,10 @@ const size=(width,height)=>call('Emulation.setDeviceMetricsOverride',{width,heig
  await screen("完整分支");await tap('#x');
  await run("load({path:['start','redo','fork','coach','proof'],i:5})");await screen('冬日篇-私信');
  await run("album()");await screen('冬日篇-相册');
- assert(await run("document.querySelectorAll('#content .grid:first-of-type button:enabled').length===13&&document.querySelectorAll('#content .grid img').length===12"));
+ await run("document.querySelector('.littleAlbum button').click()");
+ assert(await run("!!document.querySelector('.inscription')"));
+ await run("document.querySelector('.inscription button').click()");
+ assert(await run("document.querySelectorAll('#content .grid:first-of-type button:enabled').length===13&&document.querySelectorAll('#content .grid img').length===14&&document.querySelectorAll('.littleAlbum button').length===12"));
  await run("document.querySelectorAll('#content .grid button')[11].click()");
  assert(await run("path.at(-1)==='onepair'&&active==='bus'&&i===0"));
  await run("close();home()");await size(390,844);await screen('冬日篇-竖屏');

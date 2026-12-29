@@ -10,7 +10,7 @@ for(const [key,deck] of Object.entries(decks)){
 function score(){
  const id=path.at(-1);
  if(preview)return preview;
- if(id==='hello')return i<12?'arcade':'winter';
+ if(id==='hello')return i<story.hello.september?'arcade':'winter';
  if(['counter','canteen','doggy','testuser','breakfast'].includes(id))return 'buns';
  if(['pad','bridge','backstep'].includes(id))return 'arcade';
  if(['bell','steps','mixdesk','publicmix'].includes(id))return path.includes('bell')?'bells':'foot';
@@ -108,7 +108,7 @@ function stage(){
  let bg='room',pose='',dim=false;
  const expression=(...steps)=>{for(const [at,p] of steps)if(j>=at)pose=p};
  switch(id){
- case 'hello':bg=j<12?'lab':j<19?'room':'jack';break;
+ case 'hello':bg=j<n.september?'dorm':j<n.meeting?'campus':'jack';break;
  case 'counter':bg='lab';expression([1,'phone'],[4,'blush'],[6,'shock'],[8,'grin']);break;
  case 'canteen':bg='diner';expression([1,'laugh'],[3,''],[5,'gentle']);break;
  case 'doggy':bg='diner';expression([0,'blush'],[3,'shock'],[4,'laugh']);break;
@@ -150,9 +150,13 @@ function stage(){
  case 'noise':if(j<3)bg='song';else expression([3,'shock'],[4,'gentle'],[5,'blush'],[7,'laugh'],[8,'gentle']);break;
  case 'fifth':bg=j<4?'fair':'room';expression([2,'gentle'],[3,''],[5,'gentle']);break;
  case 'chair':expression([1,'gentle'],[2,'blush'],[3,''],[4,'blush']);if(j>=5){bg='pact';pose=''}break;
- case 'win':bg=j<5?'pact':j<9?'lab':j===9?'jack':j<13?'path':'snow';if(j>=10&&j<13)pose='phone';break;
+ case 'win':{
+   const k=j-n.extra;
+   bg=j<5?'pact':j<9?'lab':k<9?'room':k===9?'jack':k<13?'path':'snow';
+   if(k>=10&&k<13)pose='phone';break
  }
- paint(bg,pose,dim);data.gallery[bg]=true;
+ }
+ $('view').classList.remove('fullCG');showPhoto(n.lines[i]&&n.lines[i][2]);paint(bg,pose,dim);data.gallery[bg]=true;
 }
 function schedule(){
  clearTimeout(autoTimer);

@@ -5,8 +5,8 @@ module.exports=function sideB({css,code,snd}){
   code=code.split(target).join(replacement)
  };
  patch('阿简','杰克·苏');
- patch("$('place').textContent=n.place","$('place').textContent=id==='hello'&&i>=12?'北航 · 九月':n.place");
- patch("path[0]==='secret'?'周粥视角'", "id==='hello'?'网友申请见面':path.includes('ear')?'耳机分你一半':path.includes('counter')?'第一个报名的人':path.includes('pad')?'临时加赛':path[0]==='secret'?'周粥视角'");
+ patch("$('place').textContent=n.place","$('place').textContent=id==='hello'&&i>=story.hello.september?'北航 · 九月':n.place");
+ patch("path[0]==='secret'?'周粥视角'", "id==='hello'?'包邮，九月到':path.includes('ear')?'耳机分你一半':path.includes('counter')?'第一个报名的人':path.includes('pad')?'临时加赛':path[0]==='secret'?'周粥视角'");
  patch('美术 · 录音　　','手柄 · 录音　　');
  patch('const trails=',`if(!data.v14){
    for(const r of [data,data.last,...data.slots,...Object.values(data.found),...Object.values(data.trails||{}),...Object.values(data.destinations||{}),...(data.returns||[])]){
@@ -14,7 +14,21 @@ module.exports=function sideB({css,code,snd}){
    }
    data.v14=true;persist()
  }
+ if(!data.v151){
+   for(const r of new Set([data.last,...data.slots,...Object.values(data.found),...Object.values(data.trails||{}),...Object.values(data.destinations||{}),...(data.returns||[])])){
+     if(!r||!r.path||!Number.isInteger(r.i))continue;
+     const id=r.path.at(-1);
+     if(id==='hello')r.i=r.i<12?0:r.i<13?story.hello.september:r.i<20?story.hello.september+5+r.i-13:story.hello.meeting+r.i-20;
+     if(id==='win'&&r.i>=9)r.i+=story.win.extra;
+   }
+   data.v151=true;persist()
+ }
  const trails=`);
+ patch("const pics=make(c,'div','');","photoAlbum(c);const pics=make(c,'div','');");
+ patch("clean=!clean;if(!clean)","clean=!clean;$(\'view\').classList.toggle(\'fullCG\',clean);showPhoto(node().lines[i]&&node().lines[i][2]);if(!clean)");
+
+ patch("forEach(([w,t])=>{const p=make(c,'p','')","forEach(([w,t],lineIndex)=>{if(id==='hello'&&lineIndex===n.september)make(c,'small','北航 · 九月');const p=make(c,'p','')");
+
  patch("function format(t){return t.",String.raw`function format(t){return t.replace(/\{\{tape:([^:]+?):(.+?)\}\}/g,(_,a,b)=>path.includes('bell')?a:b).replace('她把中间那颗点描了好几遍。',data.name.includes('·')?'她把中间那颗点描了好几遍。':'她把最后一笔描了好几遍。').`);
  patch("on('start',()=>load({path:['start']", "on('start',()=>load({path:['hello']");
  patch("function jump(id){path.push(id)","function jump(id){if(id==='start'&&path.at(-1)==='hello')path=[];path.push(id)");

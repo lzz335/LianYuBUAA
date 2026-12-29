@@ -1,16 +1,24 @@
 """Build the two fixed voice tracks, preserving all music and previous voice files."""
 from local_voice import pack,work,here,write
-import concurrent.futures,hashlib,subprocess,json,wave
+import concurrent.futures,shutil,subprocess,json,wave
 from pathlib import Path
 import numpy as np
 rows=json.loads(subprocess.check_output(['node',str(here/'dialogue.cjs')]).decode('utf8'))
 dest=pack.parent/'冬日篇/音频/千问'
 dest.mkdir(exist_ok=True)
 ff=next((pack/'work/codecs').rglob('ffmpeg*.exe'))
-picks=json.loads((here/'chosen.json').read_text('utf-8-sig'))
+base=work/'revision150'
+old=json.loads((base/'manifest.json').read_text('utf8')) if (base/'manifest.json').exists() else {}
+lookup={(v['speaker'],v['text']):k for k,v in old.items()}
+picks={}
 def process(key):
     item=rows[key]
-    take=picks.get(key,'full')
+    match=lookup.get((item['speaker'],item['text']))
+    if key in old and old[key]['speaker']==item['speaker'] and old[key]['text']==item['text']:match=key
+    if match and key not in picks:
+        shutil.copyfile(base/(match+'.mp3'),dest/(key+'.mp3'))
+        return {k:old[match][k] for k in ['text','speaker','duration']}
+    take=picks.get(key,'revision151')
     src=work/take/(key+'.wav')
     with wave.open(str(src),'rb') as f:
         assert f.getframerate()==24000 and f.getnchannels()==1
@@ -30,9 +38,9 @@ def process(key):
     assert .32<len(y)/24000<23 and abs(y).max()>.1,key
     mp3=dest/(key+'.mp3')
     subprocess.run([str(ff),'-v','error','-y','-f','s16le','-ar','24000','-ac','1','-i','pipe:0','-codec:a','libmp3lame','-b:a','96k',str(mp3)],input=(y*32767).round().astype('<i2').tobytes(),check=True)
-    return dict(text=item['text'],speaker=item['speaker'],duration=round(len(y)/24000,3),sha256=hashlib.sha256(mp3.read_bytes()).hexdigest())
+    return dict(text=item['text'],speaker=item['speaker'],duration=round(len(y)/24000,3))
 with concurrent.futures.ThreadPoolExecutor(5) as pool:
     result=dict(zip(rows,pool.map(process,rows)))
-assert len(result)==213 and len(set(i['sha256'] for i in result.values()))==213
+assert set(result)==set(rows)
 (dest/'manifest.json').write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding='utf8')
 print(len(result),sum(i['duration'] for i in result.values()))

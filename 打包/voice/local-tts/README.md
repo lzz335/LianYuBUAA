@@ -22,15 +22,14 @@ Kokoro 使用 [1.1 中文版](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh)
 
 本机验证覆盖两场共 13 句。千问和 Kokoro 均通过同一批次、同一环境的重启复测。这只验证同一句的可复现性。不同台词间的角色连贯度请听连播。千问男声偶尔加轻微尾音，Kokoro 的部分短句偏平。
 
-## v1.5 游戏配音
+## v1.5.1 游戏配音
 
-仅重打包时直接使用已导出的 MP3。要在已准备好模型的本机上重建，可从打包/work/voice15 运行。dialogue.cjs 读取叠加后的游戏脚本，跳过表情包、旁白和自定义称呼。13 句取自 qwen-samples，其余 200 句按长度分组。补录脚本按 pickups.json 的顺序生成三组备选，由 chosen.json 指向最终片段。
+仅重打包时直接使用已导出的 MP3。dialogue.cjs 读取游戏剧本，跳过旁白和表情包。从打包/work/voice15 运行下列命令，使用本机千问环境。若 revision150 中有上一版千问目录的完整备份，会按角色和原文复用旧配音。没有备份时将重新生成全部对白。
 
 ```powershell
 $env:PYTHONPATH=''
 ./qenv/Scripts/python.exe -X utf8 ../../voice/local-tts/render_game.py
-./qenv/Scripts/python.exe -X utf8 ../../voice/local-tts/render_game.py pickups.json
 ./qenv/Scripts/python.exe -X utf8 ../../voice/local-tts/mix_game.py
 ```
 
-为支持中断后继续，首次生成的分组存在时会跳过。更新剧本后请将 full 移到备份目录，重新生成并重新审核选片。更改 13 句试听之一，还需要同步更新 sideb-cues.json 并重新生成试音。mix_game.py 只更新千问目录，不会覆盖旧配音。
+首轮音频放在 revision151，已完整生成的批次会跳过。变更剧本后先将该目录另存，避免沿用旧台词。mix_game.py 更新冬日篇/音频/千问的成品和 manifest.json。旧的 13 句试听和 pickups.json、chosen.json 属于 1.5 的试音记录。

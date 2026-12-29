@@ -6,7 +6,7 @@ for(const [id,n] of Object.entries(story)){
  n.lines.forEach(([who,text],i)=>{
   if((who==='我'||who.startsWith('周粥'))&&!text.includes('.jpg')){
    const speaker=who==='我'?'Dylan':'Serena';
-   const spoken=text.replace(/^\{\{name\}\}，/,'').replace(/^……/,'').replace(/……$/,'。').replace(/……/g,'，').replace(/[“”「」]/g,'');
+   const spoken=text.replace(/^？+/,'').replace(/？+/g,'？').replace(/^哈哈哈+。$/,'哈哈哈哈！').replace(/^\{\{name\}\}，/,'').replace(/^……/,'').replace(/……$/,'。').replace(/……/g,'，').replace(/[“”「」]/g,'');
    if(/[{}]/.test(spoken))throw Error(id+i);
    rows[id+'_'+i]={speaker,text,spoken}
   }

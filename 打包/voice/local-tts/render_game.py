@@ -4,23 +4,24 @@ import numpy as np
 import torch,subprocess,json,sys,math,shutil,time,re
 from qwen_tts import Qwen3TTSModel
 rows=json.loads(subprocess.check_output(['node',str(here/'dialogue.cjs')]).decode('utf8'))
-root=work/'full'
+# Keep the previous edition's takes separate when scene offsets change.
+root=work/'revision151'
 root.mkdir(exist_ok=True)
-for k in selection:
-    role,text=lines[k]
-    assert rows[k]['text']==text and rows[k]['speaker']==voices['qwen'][role]
-    if not (root/(k+'.wav')).exists():shutil.copyfile(work/'qwen-samples'/(k+'.wav'),root/(k+'.wav'))
-keys=sorted([k for k in rows if k not in selection],key=lambda k:len(rows[k]['spoken']))
-batch=22
+base=work/'revision150/manifest.json'
+old=json.loads(base.read_text('utf8')) if base.exists() else {}
+def reusable(item):
+    return any(o['speaker']==item['speaker'] and o['text']==item['text'] for o in old.values())
+keys=sorted([k for k in rows if not reusable(rows[k])],key=lambda k:len(rows[k]['spoken']))
+batch=14
 groups=[keys[j:j+batch] for j in range(0,len(keys),batch)]
-if len(groups[-1])<7:groups[-2].extend(groups.pop())
+if len(groups)>1 and len(groups[-1])<7:groups[-2].extend(groups.pop())
 overrides={}
 folder=root
 if len(sys.argv)>1:
     config=json.loads((here/sys.argv[1]).read_text('utf-8-sig'))
     overrides=config['changes']
     targets=sorted(config['keys'],key=lambda k:len(rows[k]['spoken']))
-    groups=[targets[:15],targets[15:]]
+    groups=[targets[j:j+15] for j in range(0,len(targets),15)]
 torch.set_num_threads(4)
 t=Qwen3TTSModel.from_pretrained(str(work/'qwen06'),device_map='cuda:0',dtype=torch.bfloat16,attn_implementation='sdpa',local_files_only=True)
 print('loaded',torch.cuda.get_device_name(0),len(rows),flush=True)
@@ -44,8 +45,8 @@ for i,g in enumerate(groups):
     if not overrides and all((root/(k+'.wav')).exists() for k in g):continue
     if overrides:
         for j in range(3):
-            folder=work/('fix'+str(j))
+            folder=work/('retake151_'+str(j))
             folder.mkdir(exist_ok=True)
             generate(g,1742+10*j+i)
-    else:generate(g,517+i)
-print('missing',[k for k in rows if not (root/(k+'.wav')).exists()])
+    else:generate(g,311+i)
+print('missing',[k for k in keys if not (root/(k+'.wav')).exists()])

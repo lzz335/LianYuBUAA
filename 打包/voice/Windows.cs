@@ -8,7 +8,7 @@ using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 [assembly:AssemblyTitle("第五首之后，还来吗？")]
 [assembly:AssemblyProduct("第五首之后，还来吗？ · 冬日篇")]
-[assembly:AssemblyVersion("1.5.0.0")]
+[assembly:AssemblyVersion("1.5.1.0")]
 internal static class Entry {
     internal static string Folder;
     internal static string Test;
@@ -23,7 +23,7 @@ internal static class Entry {
     [STAThread] static int Main(string[] args){
         Test=args.Length==1 && (args[0]=="--check1" || args[0]=="--check2")?args[0]:null;
         try {
-            Folder=Test==null?Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"FifthSongWinter"):Path.Combine(Path.GetTempPath(),"FifthSongTestAudio15");
+            Folder=Test==null?Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"FifthSongWinter"):Path.Combine(Path.GetTempPath(),"FifthSongTestAudio151");
             Directory.CreateDirectory(Folder);
             AppDomain.CurrentDomain.AssemblyResolve+=delegate(object sender,ResolveEventArgs e){
                 string n=new AssemblyName(e.Name).Name;

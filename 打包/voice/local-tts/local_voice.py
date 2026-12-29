@@ -1,5 +1,5 @@
 """Offline voice test. Use only the game's two fictional characters' lines."""
-import argparse, json, hashlib, os, wave, subprocess
+import argparse, json, os, wave, subprocess
 from pathlib import Path
 import numpy as np
 here=Path(__file__).resolve().parent
@@ -88,7 +88,7 @@ def main():
         y=clean(x)
         f=folder/(k+('.check' if a.check else '')+'.wav')
         write(f,y)
-        print(k,speaker[lines[k][0]],round(len(y)/24000,2),hashlib.sha256(f.read_bytes()).hexdigest()[:12],flush=True)
+        print(k,speaker[lines[k][0]],round(len(y)/24000,2),flush=True)
     if not a.render:
         synth(a.engine,selection,speaker,save)
     if a.check:
