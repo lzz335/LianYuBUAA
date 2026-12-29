@@ -34,7 +34,7 @@ if(!Array.prototype.at)Array.prototype.at=function(n){return this[n<0?this.lengt
 if(!Array.prototype.findLastIndex)Array.prototype.findLastIndex=function(f){for(let j=this.length-1;j>=0;j--)if(f(this[j],j,this))return j;return -1};
 if(!String.prototype.replaceAll)String.prototype.replaceAll=function(q,f){return this.split(q).join(typeof f==='function'?f():f)};
 `;
-const story=read('story.js').replace('n.choices??=[]','n.choices=n.choices||[]');
+const story=read('story.js').replace('n.choices??=[]','n.choices=n.choices||[]')+'\n'+read('sideb.js');
 const adjusted=require('./voice/enhance.cjs')(root,art,story,css,code);css=adjusted.css;code=adjusted.code;const extra=`
 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body{-webkit-user-select:none;-webkit-text-size-adjust:100%}
@@ -61,5 +61,3 @@ let html=css.replace('<meta charset="utf-8">',`<meta charset="utf-8"><meta http-
  .replace('__ASSETS__',()=>JSON.stringify(art)).replace('__MUSIC__',()=>JSON.stringify(adjusted.snd)).replace('__STORY__',()=>poly+sizing+story).replace('__GAME__',()=>code+glue);
 new vm.Script(html.split('<script>')[1].split('</script>')[0]);
 fs.writeFileSync('work/voiced/index.html',html);
-
-

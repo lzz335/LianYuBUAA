@@ -1,0 +1,68 @@
+#paper.mapPaper{width:80%;height:87%;max-height:87%;padding:1.7cqw 2.8cqw;display:flex;flex-direction:column;overflow:hidden}
+#paper.mapPaper header{margin:0;padding:0 0 .55cqw}
+#paper.mapPaper #content{min-height:0;display:flex;flex:1;flex-direction:column}
+#paper.mapPaper h2:after{content:"　/　STORY LINE";font:italic 1.04cqw Georgia;color:#75899d;letter-spacing:.12em}
+.mapTabs{display:flex;gap:.65cqw;padding:.9cqw 0;align-items:center}
+#content .mapTabs button{padding:.42em 1.2em;line-height:1.25;border-radius:2em;font-size:1.08em}
+#content .mapTabs [aria-pressed=true],#content .mapOps .mapJump{background:#315977;color:white;border-color:#315977}
+#content #undoRewind{margin-left:auto;color:#a04b26;border-color:#e1b291}
+.mapArea{position:relative;overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;padding:.38em .65em .3em .4em;line-height:1.42}
+.mapCard{position:relative;display:flex;align-items:center;gap:1em;margin:0 0 .75em 1.35em;padding:.72em .9em;border:1px solid #cedbe6;background:#fffc;border-radius:1em;box-shadow:0 .15em .45em #36557a0b}
+.mapCard:before,.mapNow:before{position:absolute;content:"";left:-1.55em;top:calc(50% - .27em);width:.52em;height:.52em;transform:rotate(45deg);background:#7291ac;border:2px solid white;box-shadow:0 0 0 1px #b0c6d6;z-index:1}
+.mapArea:not(.tree) .mapCard:not(:first-child):after,.mapNow:after{content:"";position:absolute;border-left:1px solid #9db6cb;left:-1.15em;bottom:50%;height:calc(100% + 1em)}
+.mapNow{position:relative;margin-left:1.35em;padding:.4em 1em;color:#50708f}
+.mapNow:after{height:6em}
+.mapCard.focusCard{border-color:#d89166;background:#fff9f1}
+.mapCard.focusCard:before,.mapNow:before{background:#df7943;box-shadow:0 0 0 1px #e6a27b}
+#content .mapCard img{flex:none;width:16%;aspect-ratio:1.6;margin:0;border-radius:.6em}
+.mapInfo{min-width:0;flex:1}
+#content .mapInfo small{font-size:.89em}
+.mapInfo small b{color:#b75d35;margin-left:.7em;font-weight:500;white-space:nowrap}
+.mapInfo strong{display:block;margin:.18em 0;font-size:1.13em;letter-spacing:.05em}
+.mapAnswer{color:#8b4a2d}
+.mapOps{display:flex;flex-direction:column;gap:.35em;flex:none}
+#content .mapOps button{padding:.36em 1em;border-radius:.7em;font-size:1em;line-height:1.35}
+#content .mapOps button:hover{background:#e8864c;border-color:#e8864c;color:white}
+.mapEdges{margin-left:1.45em;border-left:1px solid #91aabe}
+.mapEdge{position:relative;margin-bottom:.55em;padding-left:1.1em}
+.mapEdge:before{content:"";position:absolute;left:0;top:.65em;width:.88em;border-top:1px solid #91aabe}
+.mapVisited,.mapTaken{padding:0 0 .25em;color:#44637d}
+.mapTaken{color:#ae562e;font-weight:600}
+.mapEdge .mapCard{margin:.2em 0 .5em .6em}
+.mapEdge .mapCard:before{left:-1.02em}
+.mapEmpty{text-align:center;padding:5em 0;color:#54748d}
+.mapEmpty strong{display:block;margin-bottom:.8em;font-size:1.2em;color:#244b69}
+#content .mapHint{border-top:1px solid #c9d4df;padding-top:.75em;font-size:.9em}
+#ask button.visited:before{content:"✓";color:#d97a45}
+#ask button.visited:hover:before{color:white}
+@media(max-aspect-ratio:1/1){
+ #paper.mapPaper{width:96%;height:91%;max-height:91%;padding:4cqw 3cqw}
+ #paper.mapPaper h2:after{font-size:2.7cqw}
+ #paper.mapPaper header{padding-bottom:2cqw}
+ #content .mapTabs{padding:3cqw 0;gap:1.2cqw}
+ #content .mapTabs button{font-size:.92em;padding:.72em .6em}
+ #content .mapOps button{padding:.72em .55em;white-space:nowrap;font-size:.94em}
+ #content .mapCard img{display:none}
+ .mapCard{gap:.48em;padding:.82em .6em}
+ .mapEdges{margin-left:.55em}
+ .mapEdge{padding-left:.55em}.mapEdge:before{width:.4em}
+ .mapInfo small b{display:block;margin:0}
+ #content .mapHint{font-size:.88em}
+ #chapter{max-width:55%}
+ #tools{gap:1cqw}
+ #tools button{padding:1.3cqw 1.7cqw}
+}
+@media(pointer:coarse) and (orientation:landscape){
+ #paper.mapPaper{width:89%;height:94%;max-height:94%;padding:1.25cqw 2.4cqw}
+ #content .mapTabs button{font-size:1em;padding:.57em 1em}
+ #content .mapOps button{padding:.52em 1.1em}
+ #paper.mapPaper header button{font-size:2.8cqw;padding:0 .5em}
+ #content .mapCard img{width:13%}
+ #content .mapHint{font-size:.86em;padding-top:.45em}
+}
+#content .mapEnd{display:inline-block;padding:.22em .95em;color:#315977;background:#e2edf4;border-radius:1.5em;margin:.1em 0 .4em .9em}
+#content .mapUnknown{opacity:.8;padding-left:.45em}
+.mapArea.tree .mapEdge .mapCard{margin-left:1.05em}
+#content .mapInfo small b{display:inline-block}
+#content .mapOps button:focus-visible{outline-offset:1px}
+
