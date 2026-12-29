@@ -1,0 +1,21 @@
+第五首之后，还来吗？　冬日篇 1.4　耳机分你一半
+
+01　星期四的琴房　吉他、钢琴与中提琴
+02　大份薯条　木琴与拨奏
+03　三月的空座　钢琴、大提琴与中提琴
+04　存档点　4/4　104 BPM　方波与钢琴隔一个八度，拨弦填满手柄按键间的空隙。
+05　西门七点，店休　3/4　108 BPM　木琴的后半拍稍慢，钢琴的两个和弦跟在低音后面。
+06　连廊有回声·车铃　3/4　72 BPM　铃声先从左边响，延迟的高音从右边回应。
+07　连廊有回声·脚步　3/4　72 BPM　两组脚步由左右向中间走，中提琴唱另一条线。
+08　未发送的第三行　4/4　63 BPM　留出长休止，等弦乐的尾音退下去。
+09　早班车的右耳　4/4　84 BPM　拨弦从一开始就往前走，钢琴旋律和两个弦乐声部逐渐汇合。
+
+04 至 09 为这次追加的本地编曲。五份主旋律写在曲谱.txt，06、07 共用 walk。每行是一小节，竖线左边是伴奏和弦，右边是旋律，数字表示持续几个八分音符。六份 MIDI 以乐器分轨，直接在编曲软件里打开即可。MIDI 的音色由播放器决定，游戏混音请听 MP3。
+
+项目内原声/耳机分你一半/render_album.py 复用三月的空座目录的钢琴和弦乐渲染器。在准备好本地钢琴、弦乐单音缓存及 FFmpeg 的项目中，用装有 numpy 和 mido 的 Python 运行脚本，可同时导出 WAV、MP3、MIDI 并更新游戏资源。01、02 以 Sound 生成的原曲为基础追加声部，03 的乐谱与 MIDI 另存于项目的原声/三月的空座/弦乐版。
+
+钢琴单音来自 Alexander Holm 的 Salamander Grand Piano，CC BY 3.0。使用时做了移调、力度、时值和混响处理。请保留署名与许可链接。
+https://github.com/Tonejs/audio/tree/master/salamander
+https://creativecommons.org/licenses/by/3.0/
+弦乐单音来自 Versilian Studios 的 VSCO 2 Community Edition（CC0）。
+https://versilian-studios.com/vsco-community/
